@@ -271,6 +271,15 @@
   .cal-key .t-S::before{background:var(--orange)}
   .cal-key .t-T::before{background:transparent;border-style:dashed}
   .cal-note{margin-top:14px;font-size:12px;line-height:1.5;letter-spacing:.03em;color:var(--mute);max-width:560px}
+  .plan3{margin-top:30px}
+  .plan3 h4{font-family:var(--display);font-weight:400;font-size:22px;text-transform:uppercase;line-height:1;margin-bottom:8px}
+  .plan3 p{font-size:12px;line-height:1.5;color:var(--mute);margin-bottom:14px;max-width:560px}
+  .mo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mo{border:1px solid var(--ink);background:var(--paper-2);padding:12px 12px 14px;font-size:11px;line-height:1.45}
+  .mo:nth-child(2){background:var(--yellow)}
+  .mo:nth-child(3){background:var(--ink);color:var(--paper)}
+  .mo span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  .mo b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:17px;line-height:1;margin:6px 0 8px}
   .sheet-lists h4{font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
   .sheet-lists ul{list-style:none;margin:0 0 30px}
   .sheet-lists li{padding:10px 0;border-top:1px dashed var(--line);font-size:13px;line-height:1.5;letter-spacing:.04em;display:flex;gap:10px}
@@ -520,6 +529,7 @@
     .slot b{font-size:7.5px;letter-spacing:0}
     .slot i{display:none}
     .sheet-cta{width:100%;text-align:center}
+    .mo-row{grid-template-columns:1fr}
 
     /* projects */
     .projects{grid-template-columns:minmax(0,1fr);gap:40px}
@@ -796,7 +806,7 @@
       <button type="button" class="more" aria-label="Full package: see the month and full details">See the month →</button>
     </article>
   </div>
-  <p class="note">★ Month-to-month. No long contracts. First month intro pricing available.</p>
+  <p class="note">★ 3-month minimum, then month-to-month. First month intro pricing available.</p>
 
   <!-- ===== Package detail sheet (filled in by the PACKS list near the bottom of the file) ===== -->
   <div class="set sheet" id="packSheet" role="dialog" aria-modal="true" aria-label="Package details" hidden>
@@ -1091,11 +1101,12 @@
   //     Types: P = photo, C = carousel, R = reel, S = next shoot. Prices come from the cards above. <<<
   const GROWTH_CAL = [
     {0:['R','What we do'], 1:['P','Hero product'], 2:['C','The space'], 3:['P','The owner'], 4:['P','A detail']},
-    {0:['P','Hero product'], 1:['R','How it\'s made'], 2:['P','The team'], 3:['C','Best sellers'], 4:['P','Hands at work']},
-    {0:['R','Meet the owner'], 1:['P','Hero product'], 2:['P','The place'], 3:['P','A customer'], 4:['C','Meet the team']},
-    {0:['P','Hero product'], 1:['P','Hands at work'], 2:['R','Signature offer'], 3:['P','A detail'], 4:['P','The team'], 5:['S','Next month']}
+    {0:['P','Hero product'], 1:['R','Meet the owner'], 2:['P','The team'], 3:['C','Best sellers'], 4:['P','Hands at work']},
+    {0:['R','Tour of the place'], 1:['P','Hero product'], 2:['P','The place'], 3:['P','A customer'], 4:['C','Meet the team']},
+    {0:['P','Hero product'], 1:['P','Hands at work'], 2:['R','Signature item'], 3:['P','A detail'], 4:['P','The team'], 5:['S','Next month']}
   ];
   const FULL_CAL = GROWTH_CAL.map((wk, i) => Object.assign({}, wk, i < 3 ? {5:['T','From the week'], 6:['T','Behind the scenes']} : {6:['T','Shoot day']}));
+  const TERMS = '3-month minimum, then month-to-month.';
   const TIMELY = 'Specials, events and holidays can\'t be shot a month ahead. Post those from your phone, or ask about an add-on shoot.';
   const PACKS = {
     starter: {
@@ -1103,40 +1114,44 @@
       lead:'One visit a month keeps your feed active. We shoot for 1 hour 45 minutes, edit everything, and hand you a month of posts within 5 days. You post them on the days that suit you.',
       spec:[['Shoot','1 hr 45 min'],['Photos','15'],['Reels','2'],['Posts','11'],['Delivered','5 days']],
       pace:'11 posts · about 3 a week',
-      calNote:'A sample month. Yours is planned around your business. You write the captions and post.',
+      calNote:'Month 1 shown. Every month gets a new theme, planned around your business. You write the captions and post.',
       cal:[
         {1:['P','The place'], 3:['R','What we do'], 5:['P','Hero product']},
         {1:['C','Around the shop'], 3:['P','The owner'], 5:['P','Hands at work']},
-        {1:['P','Hero product'], 3:['R','Behind the scenes'], 5:['P','A detail']},
+        {1:['P','Hero product'], 3:['R','Meet the owner'], 5:['P','A detail']},
         {1:['C','Best sellers'], 3:['P','The team'], 5:['S','Next month']}
       ],
       get:['1 shoot at your location, 1 hr 45 min','15 edited photos','2 short videos for Reels and TikTok','A posting plan for the month','Everything delivered in 5 days'],
       need:['Your space, open and ready, for 1 hr 45 min','One person on the day who can say yes','A short list of what to show: products, services, people'],
-      know:['You write the captions and post on the days that suit you.', TIMELY, 'Month-to-month. No long contracts.']
+      know:['You write the captions and post on the days that suit you.', TIMELY, TERMS]
     },
     growth: {
       no:'02', name:'Growth',
       lead:'Our most booked package. A longer shoot, up to 2 hours 30 minutes, gives you more variety: 25 photos and 4 reels, enough for about 5 posts a week. You add the captions and post.',
       spec:[['Shoot','Up to 2.5 hrs'],['Photos','25'],['Reels','4'],['Posts','20'],['Delivered','5 days']],
       pace:'20 posts · about 5 a week',
-      calNote:'A sample month. Yours is planned around your business. You write the captions and post.',
+      calNote:'Month 1 shown. Every month gets a new theme, planned around your business. You write the captions and post.',
       cal:GROWTH_CAL,
       get:['1 shoot at your location, up to 2 hrs 30 min','25 edited photos','4 short videos for Reels and TikTok','A posting plan for the month','Everything delivered in 5 days'],
       need:['Your space, open and ready, for up to 2 hrs 30 min','One person on the day who can say yes','A short list of what to show: products, services, people'],
-      know:['You write the captions and post on the days that suit you.', TIMELY, 'Want captions, scheduling and posting handled? That is the Full package.', 'Month-to-month. No long contracts.']
+      know:['You write the captions and post on the days that suit you.', TIMELY, 'Want captions, scheduling and posting handled? That is the Full package.', TERMS]
     },
     full: {
       no:'03', name:'Full',
       lead:'For owners with no time. You get everything in Growth, and we run your feed: every caption written, every post scheduled and published, stories each week, and your specials posted when they come up. A monthly check-in and results report keep it pointed at what you want to sell next.',
       spec:[['Shoot','Up to 2.5 hrs'],['Photos','25'],['Reels','4'],['Posts','20 + stories'],['Posting','Done for you']],
       pace:'20 posts · stories every week',
-      calNote:'A sample month. Yours is planned around your business. We write, schedule and post all of it.',
+      calNote:'Month 1 shown. Every month gets a new theme, planned around your business. We write, schedule and post all of it.',
       cal:FULL_CAL,
       get:['Everything in Growth','A caption written for every post','Your month scheduled and posted for you','Stories posted every week','Your specials and events posted, up to 4 a month','A monthly check-in with a results report'],
       need:['Your space, open and ready, for up to 2 hrs 30 min','One person on the day who can say yes','A short list of what to show: products, services, people','Posting access to your accounts','A quick text when a special or event comes up'],
-      know:['Posts go out on schedule without you touching them.', 'Specials and events are covered. Text us a photo and the details, and we post it.', 'Month-to-month. No long contracts.']
+      know:['Posts go out on schedule without you touching them.', 'Specials and events are covered. Text us a photo and the details, and we post it.', TERMS]
     }
   };
+  const MONTHS = '<div class="plan3"><h4>Your first three months</h4><p>Each shoot has a new theme, so your feed never repeats. After month 3, you continue month-to-month.</p><div class="mo-row">' +
+    '<div class="mo"><span>Month 1</span><b>Introduce</b>Who you are and where. Meet the owner, a tour, your signature item.</div>' +
+    '<div class="mo"><span>Month 2</span><b>Show the work</b>How it is made, your best sellers, your team, a customer.</div>' +
+    '<div class="mo"><span>Month 3</span><b>Make the offer</b>This month\'s offer, behind the scenes, the questions you get.</div></div></div>';
   const SLOT = {P:'Photo', C:'Carousel', R:'Reel', S:'Shoot', T:'Stories'};
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let packOpener = null;
@@ -1163,7 +1178,7 @@
         '<div class="cal-head"><b>A month of posts</b><span>' + esc(p.pace) + '</span></div>' +
         '<div class="cal-grid">' + cal + '</div>' +
         '<div class="cal-key"><span class="t-P">Photo</span><span class="t-C">Carousel · 4 photos</span><span class="t-R">Reel</span><span class="t-S">Next shoot</span>' + (p.cal === FULL_CAL ? '<span class="t-T">Stories</span>' : '') + '</div>' +
-        '<p class="cal-note">' + esc(p.calNote) + '</p>' +
+        '<p class="cal-note">' + esc(p.calNote) + '</p>' + MONTHS +
       '</div><div class="sheet-lists">' + list('What you get', p.get) + list('What we need from you', p.need) + list('Good to know', p.know) + '</div></div>' +
       '<div class="sheet-foot"><span>' + esc(p.name) + ' · ' + esc(price) + ' per month</span><a class="sheet-cta" href="#book" data-book="' + esc(p.name) + '">Book ' + esc(p.name) + ' →</a></div>';
     packOpener = card;
