@@ -171,23 +171,36 @@
   .route .side{border-right:1px solid var(--ink);position:relative}
   .route .side p{position:absolute;top:40px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:11px;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
   .route .map{position:relative;padding:10px 0 0 40px}
-  .route .alt{font-size:22px;letter-spacing:.3em;margin-bottom:10px}
-  .route svg{width:100%;max-width:900px;height:auto;display:block}
-  .route svg .path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400;transition:stroke-dashoffset 3s cubic-bezier(.6,0,.2,1)}
-  .route svg .halo{fill:none;stroke:var(--paper-2);stroke-width:9;opacity:.9}
-  .route.on svg .path{stroke-dashoffset:0}
-  .route svg text{font-family:var(--mono);font-size:12px;letter-spacing:.2em;fill:var(--ink)}
-  .route svg .pt{opacity:0;transition:opacity .5s}
-  .route.on svg .pt{opacity:1}
-  .route.on svg .pt:nth-of-type(1){transition-delay:.2s}
-  .route.on svg .pt:nth-of-type(2){transition-delay:1s}
-  .route.on svg .pt:nth-of-type(3){transition-delay:1.8s}
-  .route.on svg .pt:nth-of-type(4){transition-delay:2.6s}
+  .route .alt{display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+  /* the trail: line drawn in SVG, waypoints placed on top so they stay crisp at any width */
+  .trail{position:relative;height:clamp(210px,21vw,290px)}
+  .trail-clip{position:absolute;inset:0;clip-path:inset(-12px 100% -12px -12px);transition:clip-path 3s cubic-bezier(.45,0,.55,1)}
+  .route.on .trail-clip{clip-path:inset(-12px -12px -12px -12px)}
+  .trail svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  .trail svg path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+  .trail svg .halo{stroke:var(--paper-2);stroke-width:10}
+  .trail svg .path{stroke:var(--ink);stroke-width:2.2}
+  .trail svg .next{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:2 7}
+  .trail .drop{position:absolute;bottom:0;width:0;border-left:1px dashed var(--line)}
+  .trail .wp{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1}
+  .trail .wp.end{background:var(--yellow)}
+  .trail .again{position:absolute;right:0;top:0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+  .trail .drop,.trail .wp,.trail .again{opacity:0;transition:opacity .5s}
+  .route.on .trail .drop,.route.on .trail .wp,.route.on .trail .again{opacity:1}
+  .route.on .trail .s1{transition-delay:.1s}
+  .route.on .trail .s2{transition-delay:.85s}
+  .route.on .trail .s3{transition-delay:1.6s}
+  .route.on .trail .s4{transition-delay:2.3s}
+  .route.on .trail .again{transition-delay:3s}
 
-  .specs{grid-column:2;border-top:1px solid var(--ink);padding:34px 0 0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .specs dt{font-size:11px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
-  .specs dd{font-size:16px;font-weight:700;letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
-  .bignum{grid-column:2;padding:40px 0 0 40px;display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+  /* one column per waypoint, lined up under its marker */
+  .stops{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+  .stops li{border-left:1px dashed var(--line);padding:22px 20px 4px 18px;min-width:0}
+  .stops .when{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+  .stops h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.3vw,34px);line-height:1;margin:10px 0 12px}
+  .stops p{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.45}
+  .stops .no{display:none}
+  .bignum{grid-column:2;margin:44px 0 0 40px;padding:36px 0 0;border-top:1px dashed var(--line);display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
   .bignum .n{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(90px,13vw,190px);line-height:.8}
   .bignum .u{font-size:13px;letter-spacing:.24em;text-transform:uppercase;padding-bottom:10px}
   .bignum .u em{display:block;font-style:normal;color:var(--mute)}
@@ -222,6 +235,49 @@
   .hex .p{font-family:var(--display);font-size:38px;line-height:1}
   .hex .m{font-size:10px;letter-spacing:.3em;font-weight:700}
   .note{margin-top:28px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+  /* ---------- package cards open a detail sheet ---------- */
+  .pack .desc{font-size:12px;line-height:1.55;letter-spacing:.03em;padding-right:70px;margin:-8px 0 24px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+  .pack:hover .desc,.pack:focus-within .desc{opacity:1;transform:none}
+  .pack .more,.pack .more:hover{margin-top:18px;padding:0;border:0;align-self:flex-start;color:inherit;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;background-color:transparent;background-image:linear-gradient(var(--yellow),var(--yellow));background-size:0 8px;background-repeat:no-repeat;background-position:0 90%;transition:background-size .35s,color .25s}
+  .pack:hover .more,.pack .more:focus-visible{background-size:100% 8px}
+  .pack.feat .more,.pack.feat .more:hover{background-image:none}
+  .pack.feat:hover .more,.pack.feat .more:focus-visible{color:var(--yellow)}
+  .pack .more:focus-visible{outline:3px solid var(--orange);outline-offset:6px}
+
+  .sheet-lead{max-width:720px;font-size:15px;line-height:1.6;margin:-6px 0 30px}
+  .sheet .proj-spec{grid-template-columns:repeat(5,1fr)}
+  .sheet-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:52px;padding:34px 28px 10px;align-items:start}
+  .cal-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+  .cal-head b{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:0;line-height:1}
+  .cal-grid{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px dashed var(--line)}
+  .cal-grid>*{border-right:1px dashed var(--line);border-bottom:1px dashed var(--line);min-width:0}
+  .cal-grid .hd{padding:8px 2px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-align:center}
+  .cal-grid .wk{display:grid;place-items:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .cal-grid .day{min-height:78px;padding:4px}
+  .slot{height:100%;padding:7px 6px;border:1px solid var(--ink);display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  .slot b{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .slot i{font-style:normal;font-size:10px;line-height:1.3;letter-spacing:.02em}
+  .slot.t-P{background:var(--paper-2)}
+  .slot.t-C{background:var(--yellow)}
+  .slot.t-R{background:var(--ink);color:var(--paper)}
+  .slot.t-S{background:var(--orange)}
+  .slot.t-T{background:transparent;border-style:dashed}
+  .cal-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .cal-key span{display:flex;align-items:center;gap:8px}
+  .cal-key span::before{content:"";width:12px;height:12px;border:1px solid var(--ink);background:var(--paper-2)}
+  .cal-key .t-C::before{background:var(--yellow)}
+  .cal-key .t-R::before{background:var(--ink)}
+  .cal-key .t-S::before{background:var(--orange)}
+  .cal-key .t-T::before{background:transparent;border-style:dashed}
+  .cal-note{margin-top:14px;font-size:12px;line-height:1.5;letter-spacing:.03em;color:var(--mute);max-width:560px}
+  .sheet-lists h4{font-size:11px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+  .sheet-lists ul{list-style:none;margin:0 0 30px}
+  .sheet-lists li{padding:10px 0;border-top:1px dashed var(--line);font-size:13px;line-height:1.5;letter-spacing:.04em;display:flex;gap:10px}
+  .sheet-lists li::before{content:"★";font-size:10px;padding-top:4px}
+  .sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:20px 28px 0;padding:24px 0 70px;border-top:1px solid var(--ink);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .sheet-cta{font-weight:700;font-size:12px;letter-spacing:.24em;background:var(--ink);color:var(--paper);padding:18px 28px;transition:background .25s,color .25s}
+  .sheet-cta:hover{background:var(--yellow);color:var(--ink)}
 
   /* ---------- projects grid ---------- */
   .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 26px}
@@ -348,10 +404,16 @@
     .hero-meta{grid-template-columns:1fr 1fr;width:calc(100% - 100px)}
     section.block{padding:80px 18px}
     .route{grid-template-columns:30px 1fr}
-    .route .map,.specs,.bignum{padding-left:18px}
-    .specs{grid-template-columns:1fr 1fr}
+    .route .map{padding-left:18px}
+    .bignum{margin-left:18px}
+    .stops li{padding:18px 10px 4px 12px}
+    .stops p{font-size:11px;letter-spacing:.06em}
     .bignum .loc{margin-left:0}
     .packs{grid-template-columns:1fr}
+    .pack .desc{opacity:1;transform:none}
+    .sheet-grid{grid-template-columns:1fr;gap:36px;padding:24px 16px 0}
+    .sheet .proj-spec{grid-template-columns:1fr 1fr}
+    .sheet-foot{margin:10px 16px 0;padding:20px 0 60px}
     .projects{grid-template-columns:1fr 1fr;gap:34px 14px}
     .pc-cta:nth-child(n){grid-column:auto}
     .pc-cta:nth-child(2n+1){grid-column:span 2}
@@ -418,13 +480,21 @@
     .route{grid-template-columns:1fr}
     .route .side{display:none}
     .route .map{padding:0}
-    .route .alt{font-size:14px;letter-spacing:.18em;margin-bottom:6px}
-    .route svg{margin:0 -6px;width:calc(100% + 12px)}
-    .route svg text{font-size:30px;letter-spacing:.1em}
-    .route svg .path{stroke-width:4}
-    .specs{grid-column:1;padding:24px 0 0;grid-template-columns:1fr 1fr;gap:18px 14px}
-    .specs dd{font-size:15px}
-    .bignum{grid-column:1;padding:30px 0 0;gap:14px}
+    .route .alt{font-size:10px;letter-spacing:.18em;margin-bottom:10px}
+    .route .alt span+span{display:none}
+    .trail{height:150px;margin:0 15px}
+    .trail .drop{display:none}
+    .trail .wp{width:26px;height:26px;margin:-13px 0 0 -13px}
+    .trail .again{right:-15px}
+    /* stops stack into a numbered list */
+    .stops{grid-template-columns:1fr;margin-top:18px}
+    .stops li{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;column-gap:10px;border-left:0;border-bottom:1px dashed var(--line);padding:16px 0}
+    .stops li:last-child{border-bottom:0;padding-bottom:0}
+    .stops .no{display:block;font-size:11px;font-weight:700;letter-spacing:.1em}
+    .stops h3{grid-column:2;grid-row:1;font-size:26px;margin:0}
+    .stops .when{grid-column:3;grid-row:1;font-size:10px;letter-spacing:.18em;text-align:right}
+    .stops p{grid-column:2 / 4;margin-top:8px;font-size:12px;letter-spacing:.08em}
+    .bignum{grid-column:1;margin:30px 0 0;padding:28px 0 0;gap:14px}
     .bignum .n{font-size:118px}
     .bignum .loc{margin-left:0;width:100%;padding-bottom:0}
 
@@ -439,6 +509,17 @@
     .hex{padding:16px 40px}
     .hex .p{font-size:34px}
     .note{line-height:1.7}
+    .pack .desc{font-size:13px;padding-right:52px;margin:-6px 0 22px}
+    .sheet-lead{font-size:14px;margin-bottom:24px}
+    .cal-head b{font-size:24px}
+    .cal-grid{grid-template-columns:24px repeat(7,minmax(0,1fr))}
+    .cal-grid .hd{font-size:9px;letter-spacing:.04em;padding:6px 0}
+    .cal-grid .wk{font-size:9px;letter-spacing:0}
+    .cal-grid .day{min-height:46px;padding:2px}
+    .slot{padding:2px 1px;align-items:center;justify-content:center}
+    .slot b{font-size:7.5px;letter-spacing:0}
+    .slot i{display:none}
+    .sheet-cta{width:100%;text-align:center}
 
     /* projects */
     .projects{grid-template-columns:minmax(0,1fr);gap:40px}
@@ -483,9 +564,12 @@
   }
   @media (hover:none){
     .pack:hover{transform:none;box-shadow:none}
+    .pack .desc{opacity:1;transform:none}
     .proj-card:hover .pc-shot img,.cover:hover img{transform:none}
   }
   @media (prefers-reduced-motion:reduce){
+    .trail-clip{transition:none;clip-path:none}
+    .trail .drop,.trail .wp,.trail .again{transition:none;opacity:1}
     body::after,.ticker .track,.badge svg,.dot{animation:none}
     .headline span b,.stripe{animation:none}
   }
@@ -617,25 +701,34 @@
   </div>
 
   <div class="route" id="routeBox">
-    <div class="side"><p>Shoot · Edit · Deliver · Post</p></div>
+    <div class="side"><p>Route 01 · Day 00 – Day 30</p></div>
     <div class="map">
-      <div class="alt">30 DAYS / 1 SHOOT</div>
-      <svg viewBox="0 0 900 360" role="img" aria-label="Process route from shoot to posted">
-        <path class="halo" d="M80,320 C90,290 120,300 115,260 C110,220 70,230 90,190 C110,150 180,170 230,160 C300,145 300,110 360,105 C430,100 450,150 520,140 C590,130 600,60 670,50 C730,42 760,80 800,70 C820,66 830,80 850,74"/>
-        <path class="path" d="M80,320 C90,290 120,300 115,260 C110,220 70,230 90,190 C110,150 180,170 230,160 C300,145 300,110 360,105 C430,100 450,150 520,140 C590,130 600,60 670,50 C730,42 760,80 800,70 C820,66 830,80 850,74"/>
-        <g class="pt"><circle cx="80" cy="320" r="8" fill="none" stroke="#151513" stroke-width="2"/><text x="96" y="325">START: SHOOT</text></g>
-        <g class="pt"><circle cx="230" cy="160" r="5" fill="#151513"/><text x="242" y="190">EDIT</text></g>
-        <g class="pt"><circle cx="520" cy="140" r="5" fill="#151513"/><text x="532" y="170">DELIVER</text></g>
-        <g class="pt"><path d="M850,60 L862,82 L838,82 Z" fill="#151513"/><text x="760" y="104">POSTED</text></g>
-      </svg>
+      <div class="alt"><span>Fig. 01 — One shoot in, a month of posts out</span></div>
+      <div class="trail">
+        <div class="trail-clip">
+          <svg viewBox="0 0 1200 300" preserveAspectRatio="none" role="img" aria-label="Route from the shoot, through editing and delivery, to a month of posts">
+            <path class="halo" d="M0,240 C40,206 84,250 128,218 C176,182 232,204 300,170 C368,138 402,186 462,160 C520,136 546,108 600,120 C668,134 702,70 772,80 C832,88 852,56 900,60"/>
+            <path class="path" d="M0,240 C40,206 84,250 128,218 C176,182 232,204 300,170 C368,138 402,186 462,160 C520,136 546,108 600,120 C668,134 702,70 772,80 C832,88 852,56 900,60"/>
+            <path class="next" d="M900,60 C972,66 1034,30 1096,44 C1140,54 1168,40 1200,36"/>
+          </svg>
+        </div>
+        <i class="drop s1" style="left:0;top:80%"></i>
+        <i class="drop s2" style="left:25%;top:56.67%"></i>
+        <i class="drop s3" style="left:50%;top:40%"></i>
+        <i class="drop s4" style="left:75%;top:20%"></i>
+        <span class="wp s1" style="left:0;top:80%" aria-hidden="true">01</span>
+        <span class="wp s2" style="left:25%;top:56.67%" aria-hidden="true">02</span>
+        <span class="wp s3" style="left:50%;top:40%" aria-hidden="true">03</span>
+        <span class="wp s4 end" style="left:75%;top:20%" aria-hidden="true">04</span>
+        <span class="again" aria-hidden="true">Next shoot →</span>
+      </div>
+      <ol class="stops">
+        <li><span class="no">01</span><span class="when">Day 00</span><h3>Shoot</h3><p>Up to 2.5 hrs at your location</p></li>
+        <li><span class="no">02</span><span class="when">Days 01–04</span><h3>Edit</h3><p>15–25 photos · 2–4 reels</p></li>
+        <li><span class="no">03</span><span class="when">Day 05</span><h3>Deliver</h3><p>Everything in 5 days</p></li>
+        <li><span class="no">04</span><span class="when">Days 06–30</span><h3>Posted</h3><p>A month of posts, live</p></li>
+      </ol>
     </div>
-
-    <dl class="specs">
-      <div><dt>Shoot</dt><dd>1–2 hrs</dd></div>
-      <div><dt>Photos</dt><dd>15–25</dd></div>
-      <div><dt>Videos</dt><dd>2–4 reels</dd></div>
-      <div><dt>Turnaround</dt><dd>5 days</dd></div>
-    </dl>
 
     <div class="bignum">
       <div class="n">30</div>
@@ -653,7 +746,7 @@
   </div>
 
   <div class="packs">
-    <article class="pack rv">
+    <article class="pack rv" data-pack="starter">
       <div class="band"><span>Batch No. 01 ★ Starter</span></div>
       <div class="no">Single shoot · Monthly</div>
       <h3>Starter</h3>
@@ -664,10 +757,12 @@
         <li>2 short videos (Reels / TikTok)</li>
         <li>Delivered in 5 days</li>
       </ul>
+      <p class="desc">One visit, 1 hr 45 min. 15 photos and 2 reels cover about 3 posts a week. You post them.</p>
       <div class="hex"><div class="p">$450</div><div class="m">PER MONTH</div></div>
+      <button type="button" class="more" aria-label="Starter package: see the month and full details">See the month →</button>
     </article>
 
-    <article class="pack feat rv">
+    <article class="pack feat rv" data-pack="growth">
       <div class="band"><span>Batch No. 02 ★ Most Booked</span></div>
       <div class="no">Single shoot · Monthly</div>
       <h3>Growth</h3>
@@ -676,26 +771,42 @@
         <li>1 shoot at your location</li>
         <li>25 edited photos</li>
         <li>4 short videos</li>
-        <li>Captions written for every post</li>
+        <li>Posting plan for the month</li>
       </ul>
+      <p class="desc">A longer shoot, up to 2 hrs 30 min. 25 photos and 4 reels cover about 5 posts a week. You caption and post.</p>
       <div class="hex"><div class="p">$700</div><div class="m">PER MONTH</div></div>
+      <button type="button" class="more" aria-label="Growth package: see the month and full details">See the month →</button>
     </article>
 
-    <article class="pack rv">
+    <article class="pack rv" data-pack="full">
       <div class="band"><span>Batch No. 03 ★ Hands-Off</span></div>
       <div class="no">Single shoot · Monthly</div>
       <h3>Full</h3>
       <div class="sub">For owners with no time</div>
       <ul>
         <li>Everything in Growth</li>
-        <li>Posting schedule planned</li>
-        <li>We post it for you</li>
-        <li>Monthly check-in</li>
+        <li>Captions written for every post</li>
+        <li>We schedule and post it all</li>
+        <li>Stories posted every week</li>
+        <li>Your specials and events posted</li>
+        <li>Monthly check-in + results report</li>
       </ul>
+      <p class="desc">Everything in Growth, and we run it: captions, scheduling, posting, weekly stories and your specials, all done for you.</p>
       <div class="hex"><div class="p">$1,200</div><div class="m">PER MONTH</div></div>
+      <button type="button" class="more" aria-label="Full package: see the month and full details">See the month →</button>
     </article>
   </div>
   <p class="note">★ Month-to-month. No long contracts. First month intro pricing available.</p>
+
+  <!-- ===== Package detail sheet (filled in by the PACKS list near the bottom of the file) ===== -->
+  <div class="set sheet" id="packSheet" role="dialog" aria-modal="true" aria-label="Package details" hidden>
+    <div class="set-bar">
+      <span id="psBar"></span>
+      <span class="mute" id="psPrice"></span>
+      <button class="set-close" aria-label="Close">Close ✕</button>
+    </div>
+    <div id="psBody"></div>
+  </div>
 </section>
 
 <!-- ================= WORK ================= -->
@@ -974,6 +1085,105 @@
     else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) lb.hidden = true;   // swipe down closes
     tx = ty = null;
   });
+
+  // ---- package sheets: click a package card to read the full details ----
+  // >>> EDIT PACKAGE DETAILS HERE. Calendar days: 0 = Mon ... 6 = Sun.
+  //     Types: P = photo, C = carousel, R = reel, S = next shoot. Prices come from the cards above. <<<
+  const GROWTH_CAL = [
+    {0:['R','What we do'], 1:['P','Hero product'], 2:['C','The space'], 3:['P','The owner'], 4:['P','A detail']},
+    {0:['P','Hero product'], 1:['R','How it\'s made'], 2:['P','The team'], 3:['C','Best sellers'], 4:['P','Hands at work']},
+    {0:['R','Meet the owner'], 1:['P','Hero product'], 2:['P','The place'], 3:['P','A customer'], 4:['C','Meet the team']},
+    {0:['P','Hero product'], 1:['P','Hands at work'], 2:['R','Signature offer'], 3:['P','A detail'], 4:['P','The team'], 5:['S','Next month']}
+  ];
+  const FULL_CAL = GROWTH_CAL.map((wk, i) => Object.assign({}, wk, i < 3 ? {5:['T','From the week'], 6:['T','Behind the scenes']} : {6:['T','Shoot day']}));
+  const TIMELY = 'Specials, events and holidays can\'t be shot a month ahead. Post those from your phone, or ask about an add-on shoot.';
+  const PACKS = {
+    starter: {
+      no:'01', name:'Starter',
+      lead:'One visit a month keeps your feed active. We shoot for 1 hour 45 minutes, edit everything, and hand you a month of posts within 5 days. You post them on the days that suit you.',
+      spec:[['Shoot','1 hr 45 min'],['Photos','15'],['Reels','2'],['Posts','11'],['Delivered','5 days']],
+      pace:'11 posts · about 3 a week',
+      calNote:'A sample month. Yours is planned around your business. You write the captions and post.',
+      cal:[
+        {1:['P','The place'], 3:['R','What we do'], 5:['P','Hero product']},
+        {1:['C','Around the shop'], 3:['P','The owner'], 5:['P','Hands at work']},
+        {1:['P','Hero product'], 3:['R','Behind the scenes'], 5:['P','A detail']},
+        {1:['C','Best sellers'], 3:['P','The team'], 5:['S','Next month']}
+      ],
+      get:['1 shoot at your location, 1 hr 45 min','15 edited photos','2 short videos for Reels and TikTok','A posting plan for the month','Everything delivered in 5 days'],
+      need:['Your space, open and ready, for 1 hr 45 min','One person on the day who can say yes','A short list of what to show: products, services, people'],
+      know:['You write the captions and post on the days that suit you.', TIMELY, 'Month-to-month. No long contracts.']
+    },
+    growth: {
+      no:'02', name:'Growth',
+      lead:'Our most booked package. A longer shoot, up to 2 hours 30 minutes, gives you more variety: 25 photos and 4 reels, enough for about 5 posts a week. You add the captions and post.',
+      spec:[['Shoot','Up to 2.5 hrs'],['Photos','25'],['Reels','4'],['Posts','20'],['Delivered','5 days']],
+      pace:'20 posts · about 5 a week',
+      calNote:'A sample month. Yours is planned around your business. You write the captions and post.',
+      cal:GROWTH_CAL,
+      get:['1 shoot at your location, up to 2 hrs 30 min','25 edited photos','4 short videos for Reels and TikTok','A posting plan for the month','Everything delivered in 5 days'],
+      need:['Your space, open and ready, for up to 2 hrs 30 min','One person on the day who can say yes','A short list of what to show: products, services, people'],
+      know:['You write the captions and post on the days that suit you.', TIMELY, 'Want captions, scheduling and posting handled? That is the Full package.', 'Month-to-month. No long contracts.']
+    },
+    full: {
+      no:'03', name:'Full',
+      lead:'For owners with no time. You get everything in Growth, and we run your feed: every caption written, every post scheduled and published, stories each week, and your specials posted when they come up. A monthly check-in and results report keep it pointed at what you want to sell next.',
+      spec:[['Shoot','Up to 2.5 hrs'],['Photos','25'],['Reels','4'],['Posts','20 + stories'],['Posting','Done for you']],
+      pace:'20 posts · stories every week',
+      calNote:'A sample month. Yours is planned around your business. We write, schedule and post all of it.',
+      cal:FULL_CAL,
+      get:['Everything in Growth','A caption written for every post','Your month scheduled and posted for you','Stories posted every week','Your specials and events posted, up to 4 a month','A monthly check-in with a results report'],
+      need:['Your space, open and ready, for up to 2 hrs 30 min','One person on the day who can say yes','A short list of what to show: products, services, people','Posting access to your accounts','A quick text when a special or event comes up'],
+      know:['Posts go out on schedule without you touching them.', 'Specials and events are covered. Text us a photo and the details, and we post it.', 'Month-to-month. No long contracts.']
+    }
+  };
+  const SLOT = {P:'Photo', C:'Carousel', R:'Reel', S:'Shoot', T:'Stories'};
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let packOpener = null;
+  function openPack(key, card){
+    const p = PACKS[key]; if (!p) return;
+    const price = card.querySelector('.hex .p').textContent.trim();
+    document.getElementById('psBar').innerHTML = '<b>Batch No. ' + p.no + '</b> — ' + esc(p.name);
+    document.getElementById('psPrice').textContent = price + ' / month';
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    let cal = '<span class="hd"></span>' + days.map(d => '<span class="hd">' + d + '</span>').join('');
+    p.cal.forEach((wk, w) => {
+      cal += '<span class="wk">W' + (w + 1) + '</span>';
+      for (let d = 0; d < 7; d++){
+        const it = wk[d];
+        cal += '<div class="day">' + (it ? '<div class="slot t-' + it[0] + '"><b>' + SLOT[it[0]] + '</b><i>' + esc(it[1]) + '</i></div>' : '') + '</div>';
+      }
+    });
+    const list = (title, items) => '<h4>' + title + '</h4><ul>' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+    document.getElementById('psBody').innerHTML =
+      '<div class="set-intro"><div class="proj-no">Batch No. ' + p.no + ' · ' + esc(price) + ' per month</div><h3>' + esc(p.name) + '</h3>' +
+        '<p class="sheet-lead">' + esc(p.lead) + '</p>' +
+        '<dl class="proj-spec">' + p.spec.map(s => '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>').join('') + '</dl></div>' +
+      '<div class="sheet-grid"><div>' +
+        '<div class="cal-head"><b>A month of posts</b><span>' + esc(p.pace) + '</span></div>' +
+        '<div class="cal-grid">' + cal + '</div>' +
+        '<div class="cal-key"><span class="t-P">Photo</span><span class="t-C">Carousel · 4 photos</span><span class="t-R">Reel</span><span class="t-S">Next shoot</span>' + (p.cal === FULL_CAL ? '<span class="t-T">Stories</span>' : '') + '</div>' +
+        '<p class="cal-note">' + esc(p.calNote) + '</p>' +
+      '</div><div class="sheet-lists">' + list('What you get', p.get) + list('What we need from you', p.need) + list('Good to know', p.know) + '</div></div>' +
+      '<div class="sheet-foot"><span>' + esc(p.name) + ' · ' + esc(price) + ' per month</span><a class="sheet-cta" href="#book" data-book="' + esc(p.name) + '">Book ' + esc(p.name) + ' →</a></div>';
+    packOpener = card;
+    showSet('packSheet');
+    document.querySelector('#packSheet .set-close').focus();
+  }
+  document.querySelectorAll('.pack[data-pack]').forEach(card => {
+    card.addEventListener('click', () => openPack(card.dataset.pack, card));
+  });
+  // "Book" inside a sheet closes it, picks that package in the form and jumps to it
+  document.getElementById('psBody').addEventListener('click', e => {
+    const a = e.target.closest('[data-book]'); if (!a) return;
+    e.preventDefault();
+    hideSet();
+    const sel = document.getElementById('pkg');
+    const opt = [...sel.options].find(o => o.textContent.trim().startsWith(a.dataset.book));
+    if (opt){ sel.value = opt.value; sel.dispatchEvent(new Event('change')); }
+    document.getElementById('book').scrollIntoView();
+  });
+  document.querySelector('#packSheet .set-close').addEventListener('click', () => { if (packOpener) packOpener.querySelector('.more').focus({preventScroll:true}); });
 
   // ---- live clock + open status ----
   const clock = document.getElementById('clock');
