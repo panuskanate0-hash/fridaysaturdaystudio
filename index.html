@@ -1107,6 +1107,7 @@
   ];
   const FULL_CAL = GROWTH_CAL.map((wk, i) => Object.assign({}, wk, i < 3 ? {5:['T','From the week'], 6:['T','Behind the scenes']} : {6:['T','Shoot day']}));
   const TERMS = '3-month minimum, then month-to-month.';
+  const ADDONS = 'Add-ons are available for events, launches and website photos. Just ask.';
   const TIMELY = 'Specials, events and holidays can\'t be shot a month ahead. Post those from your phone, or ask about an add-on shoot.';
   const PACKS = {
     starter: {
@@ -1123,7 +1124,7 @@
       ],
       get:['1 shoot at your location, 1 hr 45 min','15 edited photos','2 short videos for Reels and TikTok','A posting plan for the month','Everything delivered in 5 days'],
       need:['Your space, open and ready, for 1 hr 45 min','One person on the day who can say yes','A short list of what to show: products, services, people'],
-      know:['You write the captions and post on the days that suit you.', TIMELY, TERMS]
+      know:['You write the captions and post on the days that suit you.', TIMELY, ADDONS, TERMS]
     },
     growth: {
       no:'02', name:'Growth',
@@ -1134,7 +1135,7 @@
       cal:GROWTH_CAL,
       get:['1 shoot at your location, up to 2 hrs 30 min','25 edited photos','4 short videos for Reels and TikTok','A posting plan for the month','Everything delivered in 5 days'],
       need:['Your space, open and ready, for up to 2 hrs 30 min','One person on the day who can say yes','A short list of what to show: products, services, people'],
-      know:['You write the captions and post on the days that suit you.', TIMELY, 'Want captions, scheduling and posting handled? That is the Full package.', TERMS]
+      know:['You write the captions and post on the days that suit you.', TIMELY, 'Want captions, scheduling and posting handled? That is the Full package.', ADDONS, TERMS]
     },
     full: {
       no:'03', name:'Full',
@@ -1145,7 +1146,7 @@
       cal:FULL_CAL,
       get:['Everything in Growth','A caption written for every post','Your month scheduled and posted for you','Stories posted every week','Your specials and events posted, up to 4 a month','A monthly check-in with a results report'],
       need:['Your space, open and ready, for up to 2 hrs 30 min','One person on the day who can say yes','A short list of what to show: products, services, people','Posting access to your accounts','A quick text when a special or event comes up'],
-      know:['Posts go out on schedule without you touching them.', 'Specials and events are covered. Text us a photo and the details, and we post it.', TERMS]
+      know:['Posts go out on schedule without you touching them.', 'Specials and events are covered. Text us a photo and the details, and we post it.', ADDONS, TERMS]
     }
   };
   const MONTHS = '<div class="plan3"><h4>Your first three months</h4><p>Each shoot has a new theme, so your feed never repeats. After month 3, you continue month-to-month.</p><div class="mo-row">' +
