@@ -17,6 +17,7 @@
   - Prices ................... "$450", "$700", "$1,200"
   - Real estate prices ....... "$350", "$550", "$695" (cards in the REAL ESTATE section + the Package dropdown in the form); à la carte and add-on prices are in the rate sheet under the cards
   - Real estate photos/film .. files in img/ and media/ (Mount Hope Road)
+  - About section ............ text in the ABOUT section near the bottom; photo is img/nate.jpg
   - Photos: Recent Frames uses embedded photos (Jacob James Band)
   ============================================================
 -->
@@ -588,6 +589,16 @@
   }
 
 
+  /* ---------- about ---------- */
+  .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:64px;align-items:start}
+  .about-shot{position:relative;aspect-ratio:4/5;border:1px solid var(--ink);overflow:hidden;background:var(--paper-2)}
+  .about-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .about h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(48px,7vw,116px);line-height:.88;margin-bottom:30px}
+  .about p{font-size:15px;line-height:1.65;max-width:540px;margin-bottom:16px}
+  .about .proj-spec{margin-top:34px}
+  .about-cta{display:inline-block;margin-top:36px;text-transform:uppercase}
+  @media (max-width:860px){ .about{grid-template-columns:1fr;gap:34px} .about-shot{max-width:460px} }
+
   /* ---------- real estate: per-listing work, set apart on ink ---------- */
   section.estate{background:var(--ink);color:var(--paper);border-bottom:0}
   .estate .label-row span{color:var(--yellow)}
@@ -715,6 +726,7 @@
     <a href="#estate">Real Estate</a>
     <a href="#work">Work</a>
     <a href="#book">Book</a>
+    <a href="#about">About</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
 </nav>
@@ -728,6 +740,7 @@
     <li><a href="#estate"><i>03</i>Real Estate</a></li>
     <li><a href="#work"><i>04</i>Work</a></li>
     <li><a href="#book"><i>05</i>Book a shoot</a></li>
+    <li><a href="#about"><i>06</i>About</a></li>
   </ol>
   <div class="mnav-foot">
     <div><span class="dot"></span><span class="m-status">Status: —</span></div>
@@ -1029,6 +1042,26 @@
        ===================================================================== -->
   <div class="projects">
 
+    <button class="proj-card rv" data-open="set-jones">
+      <div class="pc-shot"><img data-from="set-jones" data-i="0" alt="Jones Lane cover photo" style="object-position:46% 50%"><span class="pc-tag">View set →</span></div>
+      <div class="pc-meta">
+        <span class="pc-no">05</span>
+        <span class="pc-name">Jones Lane</span>
+        <span class="pc-count">13 Frames</span>
+      </div>
+      <div class="pc-sub"><span>Real Estate Photography</span><span>Downtown Savannah</span></div>
+    </button>
+
+    <button class="proj-card rv" data-open="set-sav">
+      <div class="pc-shot"><img data-from="set-sav" data-i="0" alt="Savannah Home cover photo" style="object-position:50% 50%"><span class="pc-tag">View set →</span></div>
+      <div class="pc-meta">
+        <span class="pc-no">04</span>
+        <span class="pc-name">Savannah Home</span>
+        <span class="pc-count">10 Frames</span>
+      </div>
+      <div class="pc-sub"><span>Real Estate Photography</span><span>Interior + Exterior</span></div>
+    </button>
+
     <button class="proj-card rv" data-open="set-mhr">
       <div class="pc-shot"><img data-from="set-mhr" data-i="0" alt="Mount Hope Road cover photo" style="object-position:48% 50%"><span class="pc-tag">View set →</span></div>
       <div class="pc-meta">
@@ -1065,6 +1098,71 @@
       <div><span class="tiny caps">Next project — Open</span><b>Your business here.</b><span class="go caps">Book a shoot →</span></div>
     </a>
 
+  </div>
+
+  <!-- ===== Set viewer: Jones Lane (photos are files in img/) ===== -->
+  <div class="set" id="set-jones" role="dialog" aria-modal="true" aria-label="Jones Lane photo set" hidden>
+    <div class="set-bar">
+      <span><b>Project 05</b> — Jones Lane</span>
+      <span class="mute">13 Frames</span>
+      <button class="set-close" aria-label="Close">Close ✕</button>
+    </div>
+    <div class="set-intro">
+      <div class="proj-no">Project 05 · Real Estate Photography</div>
+      <h3>Jones Lane</h3>
+      <dl class="proj-spec">
+        <div><dt>Where</dt><dd>Downtown Savannah</dd></div>
+        <div><dt>Shoot</dt><dd>Interior + Exterior</dd></div>
+        <div><dt>Frames</dt><dd>13</dd></div>
+        <div><dt>Look</dt><dd>Bright + Clean</dd></div>
+      </dl>
+    </div>
+    <div class="set-grid">
+        <figure class="set-item" data-i="0"><img src="img/jones-lane-01.jpg" alt="Black front door under a green awning in an old brick wall" loading="lazy"><figcaption><span>01 / 13</span><span>Front door</span></figcaption></figure>
+        <figure class="set-item" data-i="1"><img src="img/jones-lane-02.jpg" alt="Brick carriage houses along a lane, framed by leaves" loading="lazy"><figcaption><span>02 / 13</span><span>The lane</span></figcaption></figure>
+        <figure class="set-item" data-i="2"><img src="img/jones-lane-03.jpg" alt="Living room with a gray sofa, patterned rug and open stairs" loading="lazy"><figcaption><span>03 / 13</span><span>Living room</span></figcaption></figure>
+        <figure class="set-item" data-i="3"><img src="img/jones-lane-04.jpg" alt="Old brick fireplace with a wood mantel beside the stairs" loading="lazy"><figcaption><span>04 / 13</span><span>Fireplace</span></figcaption></figure>
+        <figure class="set-item" data-i="4"><img src="img/jones-lane-05.jpg" alt="Kitchen pass-through with two bar stools, living room beyond" loading="lazy"><figcaption><span>05 / 13</span><span>Kitchen</span></figcaption></figure>
+        <figure class="set-item" data-i="5"><img src="img/jones-lane-06.jpg" alt="Kitchen with wood cabinets, herringbone tile and steel appliances" loading="lazy"><figcaption><span>06 / 13</span><span>Kitchen</span></figcaption></figure>
+        <figure class="set-item" data-i="6"><img src="img/jones-lane-07.jpg" alt="Stair landing looking down to the living room and across to the bedroom" loading="lazy"><figcaption><span>07 / 13</span><span>Stairs</span></figcaption></figure>
+        <figure class="set-item" data-i="7"><img src="img/jones-lane-08.jpg" alt="Top of the stairs with a woven pendant light, bedroom beyond" loading="lazy"><figcaption><span>08 / 13</span><span>Landing</span></figcaption></figure>
+        <figure class="set-item" data-i="8"><img src="img/jones-lane-09.jpg" alt="Bedroom with a white fireplace, writing desk and blue rug" loading="lazy"><figcaption><span>09 / 13</span><span>Bedroom</span></figcaption></figure>
+        <figure class="set-item" data-i="9"><img src="img/jones-lane-10.jpg" alt="Writing desk and chair between two tall windows" loading="lazy"><figcaption><span>10 / 13</span><span>Detail</span></figcaption></figure>
+        <figure class="set-item" data-i="10"><img src="img/jones-lane-11.jpg" alt="Woven pendant light over abstract art in the stairwell" loading="lazy"><figcaption><span>11 / 13</span><span>Detail</span></figcaption></figure>
+        <figure class="set-item" data-i="11"><img src="img/jones-lane-12.jpg" alt="Built-in shelves with baskets at the top of the stairs" loading="lazy"><figcaption><span>12 / 13</span><span>Detail</span></figcaption></figure>
+        <figure class="set-item" data-i="12"><img src="img/jones-lane-13.jpg" alt="The lane with a live oak overhead" loading="lazy"><figcaption><span>13 / 13</span><span>The lane</span></figcaption></figure>
+    </div>
+  </div>
+
+  <!-- ===== Set viewer: Savannah Home (photos are files in img/) ===== -->
+  <div class="set" id="set-sav" role="dialog" aria-modal="true" aria-label="Savannah Home photo set" hidden>
+    <div class="set-bar">
+      <span><b>Project 04</b> — Savannah Home</span>
+      <span class="mute">10 Frames</span>
+      <button class="set-close" aria-label="Close">Close ✕</button>
+    </div>
+    <div class="set-intro">
+      <div class="proj-no">Project 04 · Real Estate Photography</div>
+      <h3>Savannah Home</h3>
+      <dl class="proj-spec">
+        <div><dt>Where</dt><dd>Savannah, GA</dd></div>
+        <div><dt>Shoot</dt><dd>Interior + Exterior</dd></div>
+        <div><dt>Frames</dt><dd>10</dd></div>
+        <div><dt>Look</dt><dd>Bright + Clean</dd></div>
+      </dl>
+    </div>
+    <div class="set-grid">
+        <figure class="set-item" data-i="0"><img src="img/savannah-01.jpg" alt="Front of a painted-brick ranch house with a brick path to the door" loading="lazy"><figcaption><span>01 / 10</span><span>Exterior</span></figcaption></figure>
+        <figure class="set-item" data-i="1"><img src="img/savannah-02.jpg" alt="Sunroom with a cream sectional, wicker dining chairs and glass walls" loading="lazy"><figcaption><span>02 / 10</span><span>Sunroom</span></figcaption></figure>
+        <figure class="set-item" data-i="2"><img src="img/savannah-03.jpg" alt="Sunroom dining table with built-in bar cabinets and an orange brick wall" loading="lazy"><figcaption><span>03 / 10</span><span>Sunroom</span></figcaption></figure>
+        <figure class="set-item" data-i="3"><img src="img/savannah-04.jpg" alt="Kitchen with dark cabinets, marble tile backsplash and a gas range" loading="lazy"><figcaption><span>04 / 10</span><span>Kitchen</span></figcaption></figure>
+        <figure class="set-item" data-i="4"><img src="img/savannah-05.jpg" alt="Bedroom with a black canopy bed on a striped rug" loading="lazy"><figcaption><span>05 / 10</span><span>Bedroom</span></figcaption></figure>
+        <figure class="set-item" data-i="5"><img src="img/savannah-06.jpg" alt="Home office with a white desk, sofa and floating shelves" loading="lazy"><figcaption><span>06 / 10</span><span>Office</span></figcaption></figure>
+        <figure class="set-item" data-i="6"><img src="img/savannah-07.jpg" alt="Bathroom seen through an open door, white walls and dark tile" loading="lazy"><figcaption><span>07 / 10</span><span>Bath</span></figcaption></figure>
+        <figure class="set-item" data-i="7"><img src="img/savannah-08.jpg" alt="Laundry nook with walnut cabinet, white counter and black faucet" loading="lazy"><figcaption><span>08 / 10</span><span>Detail</span></figcaption></figure>
+        <figure class="set-item" data-i="8"><img src="img/savannah-09.jpg" alt="Gravel backyard with lounge chairs, a fire bowl and bamboo along a dark fence" loading="lazy"><figcaption><span>09 / 10</span><span>Backyard</span></figcaption></figure>
+        <figure class="set-item" data-i="9"><img src="img/savannah-10.jpg" alt="Backyard seating around a fire bowl with a dining set beyond" loading="lazy"><figcaption><span>10 / 10</span><span>Backyard</span></figcaption></figure>
+    </div>
   </div>
 
   <!-- ===== Set viewer: Mount Hope Road (photos are files in img/, film in media/) ===== -->
@@ -1204,6 +1302,32 @@
         <pre id="fsBody"></pre>
       </div>
     </form>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="block" id="about">
+  <div class="label-row">
+    <h2>About</h2>
+    <span>Sec. 06 — The person behind the camera</span>
+  </div>
+  <div class="about">
+    <figure class="about-shot rv">
+      <img src="img/nate.jpg" alt="Nate at work by the water, holding a camera on a gimbal" loading="lazy">
+    </figure>
+    <div class="rv">
+      <h3>Meet Nate.</h3>
+      <p>I'm from Savannah and Effingham, and I've been shooting photos since I was 12.</p>
+      <p>Sunday to Thursday I'm a creative director at Connection Church Rincon. Fridays and Saturdays are my days off, so that's when I shoot. That's the whole reason for the name.</p>
+      <p>I love brands that are designed on purpose, real estate media, and being outdoors.</p>
+      <dl class="proj-spec">
+        <div><dt>Does</dt><dd>Photo + Video</dd></div>
+        <div><dt>From</dt><dd>Savannah / Effingham</dd></div>
+        <div><dt>Shoots</dt><dd>Fri + Sat</dd></div>
+        <div><dt>Shooting since</dt><dd>Age 12</dd></div>
+      </dl>
+      <a class="sheet-cta about-cta" href="#book">Book a Friday or Saturday →</a>
+    </div>
   </div>
 </section>
 
