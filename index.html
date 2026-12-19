@@ -681,6 +681,34 @@
   }
   @media (hover:none){ .lot:hover{transform:none;box-shadow:none} }
 
+  /* ---------- phones: swipe rows, position dots, book bar ---------- */
+  .swipe-dots,.mbar{display:none}
+  @media (max-width:600px){
+    .packs,.lots,.projects{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 6px;scroll-padding-left:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .packs::-webkit-scrollbar,.lots::-webkit-scrollbar,.projects::-webkit-scrollbar{display:none}
+    .packs > *,.lots > *{flex:0 0 86%;min-width:0;scroll-snap-align:start}
+    .projects > *{flex:0 0 80%;min-width:0;scroll-snap-align:start}
+    .packs .rv,.lots .rv,.projects .rv{opacity:1;transform:none}
+    .pack,.lot{min-height:0}
+    .projects .pc-cta{align-self:stretch;justify-content:space-between}
+    .swipe-dots{display:flex;align-items:center;gap:2px;margin:10px 0 0 -10px}
+    .swipe-dots button,.swipe-dots button:hover{width:30px;height:30px;padding:0;background:none;display:grid;place-items:center}
+    .swipe-dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;transition:transform .25s,background .25s}
+    .swipe-dots button.on::before{background:var(--yellow);border-color:var(--ink);transform:scale(1.35)}
+    .swipe-dots::after{content:"Swipe →";margin-left:auto;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+    .swipe-dots button{color:var(--ink)}
+    .estate .swipe-dots button{color:var(--paper)}
+    .estate .swipe-dots button.on::before{border-color:var(--yellow)}
+    .estate .swipe-dots::after{color:rgba(231,226,210,.7)}
+    .rates{margin-top:44px}
+    .mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);background:var(--yellow);transform:translateY(0);transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+    .mbar[hidden]{display:grid;transform:translateY(110%);pointer-events:none}
+    .mbar a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 20px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    .mbar-book{background:var(--yellow);color:var(--ink);justify-content:flex-start}
+    .mbar-text{background:var(--ink);color:var(--paper)}
+    footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  }
+
 </style>
 </head>
 <body>
@@ -789,7 +817,7 @@
 
   <div class="hero-meta">
     <div><strong>Photo + Video</strong>For restaurants, barbershops, gyms &amp; cafés</div>
-    <div><strong>Delivered</strong>Within 5 days of every shoot</div>
+    <div><strong>Delivered</strong>In 5 days. Every single time.</div>
     <div><strong>Coordinates</strong>32.0809° N<br>81.0912° W</div>
     <div><strong>Local time</strong><span id="clock">--:--:--</span></div>
   </div>
@@ -833,10 +861,10 @@
         <span class="again" aria-hidden="true">Next shoot →</span>
       </div>
       <ol class="stops">
-        <li><span class="no">01</span><span class="when">Day 00</span><h3>Shoot</h3><p>Up to 2.5 hrs at your location</p></li>
-        <li><span class="no">02</span><span class="when">Days 01–04</span><h3>Edit</h3><p>15–25 photos · 2–4 reels</p></li>
-        <li><span class="no">03</span><span class="when">Day 05</span><h3>Deliver</h3><p>Everything in 5 days</p></li>
-        <li><span class="no">04</span><span class="when">Days 06–30</span><h3>Posted</h3><p>A month of posts, live</p></li>
+        <li><span class="no">01</span><span class="when">Day 00</span><h3>Shoot</h3><p>We show up. Up to 2.5 hrs at your place.</p></li>
+        <li><span class="no">02</span><span class="when">Days 01–04</span><h3>Edit</h3><p>15–25 photos · 2–4 reels · a lot of coffee</p></li>
+        <li><span class="no">03</span><span class="when">Day 05</span><h3>Deliver</h3><p>All of it, in your hands in 5 days</p></li>
+        <li><span class="no">04</span><span class="when">Days 06–30</span><h3>Posted</h3><p>A whole month, handled</p></li>
       </ol>
     </div>
 
@@ -860,14 +888,14 @@
       <div class="band"><span>Batch No. 01 ★ Starter</span></div>
       <div class="no">Single shoot · Monthly</div>
       <h3>Starter</h3>
-      <div class="sub">For getting consistent</div>
+      <div class="sub">For finally posting on purpose</div>
       <ul>
         <li>1 shoot at your location</li>
         <li>15 edited photos</li>
         <li>2 short videos (Reels / TikTok)</li>
         <li>Delivered in 5 days</li>
       </ul>
-      <p class="desc">One visit, 1 hr 45 min. 15 photos and 2 reels cover about 3 posts a week. You post them.</p>
+      <p class="desc">One visit, 1 hr 45 min. You get 15 photos and 2 reels, enough for about 3 posts a week. You hit post. That’s your whole job.</p>
       <div class="hex"><div class="p">$450</div><div class="m">PER MONTH</div></div>
       <button type="button" class="more" aria-label="Starter package: see the month and full details">See the month →</button>
     </article>
@@ -876,14 +904,14 @@
       <div class="band"><span>Batch No. 02 ★ Most Booked</span></div>
       <div class="no">Single shoot · Monthly</div>
       <h3>Growth</h3>
-      <div class="sub">For building a following</div>
+      <div class="sub">For people who want to be seen</div>
       <ul>
         <li>1 shoot at your location</li>
         <li>25 edited photos</li>
         <li>4 short videos</li>
         <li>Posting plan for the month</li>
       </ul>
-      <p class="desc">A longer shoot, up to 2 hrs 30 min. 25 photos and 4 reels cover about 5 posts a week. You caption and post.</p>
+      <p class="desc">A longer hang, up to 2 hrs 30 min. 25 photos and 4 reels, enough for about 5 posts a week. You write the captions, we bring the good stuff.</p>
       <div class="hex"><div class="p">$700</div><div class="m">PER MONTH</div></div>
       <button type="button" class="more" aria-label="Growth package: see the month and full details">See the month →</button>
     </article>
@@ -892,7 +920,7 @@
       <div class="band"><span>Batch No. 03 ★ Hands-Off</span></div>
       <div class="no">Single shoot · Monthly</div>
       <h3>Full</h3>
-      <div class="sub">For owners with no time</div>
+      <div class="sub">For owners who would rather not</div>
       <ul>
         <li>Everything in Growth</li>
         <li>Captions written for every post</li>
@@ -901,12 +929,12 @@
         <li>Your specials and events posted</li>
         <li>Monthly check-in + results report</li>
       </ul>
-      <p class="desc">Everything in Growth, and we run it: captions, scheduling, posting, weekly stories and your specials, all done for you.</p>
+      <p class="desc">Everything in Growth, and then we just do it all. Captions, scheduling, posting, weekly stories, your specials. You go run your business.</p>
       <div class="hex"><div class="p">$1,200</div><div class="m">PER MONTH</div></div>
       <button type="button" class="more" aria-label="Full package: see the month and full details">See the month →</button>
     </article>
   </div>
-  <p class="note">★ 3-month minimum, then month-to-month. First month intro pricing available.</p>
+  <p class="note">★ 3 months to start, then month-to-month. Ask about first-month intro pricing. We like new friends.</p>
 
   <!-- ===== Package detail sheet (filled in by the PACKS list near the bottom of the file) ===== -->
   <div class="set sheet" id="packSheet" role="dialog" aria-modal="true" aria-label="Package details" hidden>
@@ -931,7 +959,7 @@
   <div class="estate-top">
     <p class="estate-lead rv">Listings, land and lots. Shot from the air and from the ground.</p>
     <div class="rv">
-      <p class="estate-copy">Not an in-and-out shoot. We take our time, sweat the details and work with you personally, so the listing looks the way it should.</p>
+      <p class="estate-copy">No in-and-out, 20-minute special here. We take our time, fuss over the details and actually talk to you, so the listing looks as good as the place does.</p>
       <dl class="estate-spec">
         <div><dt>Latest shoot</dt><dd>Mount Hope Road</dd></div>
         <div><dt>For</dt><dd>Eden Browne</dd></div>
@@ -946,7 +974,7 @@
       <svg class="plat" viewBox="-2 -2 104 68" aria-hidden="true"><path d="M0,1 L44,1 L45,3.4 L95.4,0 L100,21.8 L5,64 Z"/></svg>
       <div class="no">Lot 01 · Per listing</div>
       <h3>Base</h3>
-      <div class="sub">Photos, drone and a floor plan</div>
+      <div class="sub">The essentials, done right</div>
       <ul>
         <li>35–40 photos</li>
         <li>Floor plan</li>
@@ -960,7 +988,7 @@
       <svg class="plat" viewBox="-2 -2 104 68" aria-hidden="true"><path d="M0,1 L44,1 L45,3.4 L95.4,0 L100,21.8 L5,64 Z"/></svg>
       <div class="no">Lot 02 · Most booked</div>
       <h3>Pro</h3>
-      <div class="sub">Adds a video</div>
+      <div class="sub">Now it moves</div>
       <ul>
         <li>35–40 photos</li>
         <li>Floor plan</li>
@@ -975,7 +1003,7 @@
       <svg class="plat" viewBox="-2 -2 104 68" aria-hidden="true"><path d="M0,1 L44,1 L45,3.4 L95.4,0 L100,21.8 L5,64 Z"/></svg>
       <div class="no">Lot 03 · Per listing</div>
       <h3>Plus</h3>
-      <div class="sub">Adds horizontal and vertical video</div>
+      <div class="sub">The whole show</div>
       <ul>
         <li>35–40 photos</li>
         <li>Floor plan</li>
@@ -992,7 +1020,7 @@
   <div class="rates rv">
     <div>
       <h3>À la carte</h3>
-      <p class="sub">One service on its own</p>
+      <p class="sub">Just the one thing, please</p>
       <ul>
         <li><span>Interior + exterior</span><b>$250</b></li>
         <li><span>Interior only</span><b>$200</b></li>
@@ -1003,7 +1031,7 @@
     </div>
     <div>
       <h3>Add-ons</h3>
-      <p class="sub">Add to any shoot</p>
+      <p class="sub">A little extra never hurt</p>
       <ul>
         <li><span>10+ drone photos</span><b>$150</b></li>
         <li><span>Vertical video</span><b>$200</b></li>
@@ -1043,7 +1071,7 @@
   <div class="projects">
 
     <button class="proj-card rv" data-open="set-jones">
-      <div class="pc-shot"><img data-from="set-jones" data-i="0" alt="Jones Lane cover photo" style="object-position:46% 50%"><span class="pc-tag">View set →</span></div>
+      <div class="pc-shot"><img data-from="set-jones" data-i="11" alt="Jones Lane cover photo" style="object-position:30% 50%"><span class="pc-tag">View set →</span></div>
       <div class="pc-meta">
         <span class="pc-no">05</span>
         <span class="pc-name">Jones Lane</span>
@@ -1095,7 +1123,7 @@
     <!-- always keep this one last: it stretches to fill the row -->
     <a class="proj-card pc-cta rv" href="#book">
       <svg class="stamp-mark" aria-hidden="true"><use href="#np-stamp"/></svg>
-      <div><span class="tiny caps">Next project — Open</span><b>Your business here.</b><span class="go caps">Book a shoot →</span></div>
+      <div><span class="tiny caps">Next project — Wide open</span><b>This spot has your name on it.</b><span class="go caps">Book a shoot →</span></div>
     </a>
 
   </div>
@@ -1118,19 +1146,19 @@
       </dl>
     </div>
     <div class="set-grid">
-        <figure class="set-item" data-i="0"><img src="img/jones-lane-01.jpg" alt="Black front door under a green awning in an old brick wall" loading="lazy"><figcaption><span>01 / 13</span><span>Front door</span></figcaption></figure>
-        <figure class="set-item" data-i="1"><img src="img/jones-lane-02.jpg" alt="Brick carriage houses along a lane, framed by leaves" loading="lazy"><figcaption><span>02 / 13</span><span>The lane</span></figcaption></figure>
-        <figure class="set-item" data-i="2"><img src="img/jones-lane-03.jpg" alt="Living room with a gray sofa, patterned rug and open stairs" loading="lazy"><figcaption><span>03 / 13</span><span>Living room</span></figcaption></figure>
-        <figure class="set-item" data-i="3"><img src="img/jones-lane-04.jpg" alt="Old brick fireplace with a wood mantel beside the stairs" loading="lazy"><figcaption><span>04 / 13</span><span>Fireplace</span></figcaption></figure>
-        <figure class="set-item" data-i="4"><img src="img/jones-lane-05.jpg" alt="Kitchen pass-through with two bar stools, living room beyond" loading="lazy"><figcaption><span>05 / 13</span><span>Kitchen</span></figcaption></figure>
-        <figure class="set-item" data-i="5"><img src="img/jones-lane-06.jpg" alt="Kitchen with wood cabinets, herringbone tile and steel appliances" loading="lazy"><figcaption><span>06 / 13</span><span>Kitchen</span></figcaption></figure>
+        <figure class="set-item" data-i="0"><img src="img/jones-lane-13.jpg" alt="The lane with a live oak overhead" loading="lazy"><figcaption><span>01 / 13</span><span>The lane</span></figcaption></figure>
+        <figure class="set-item" data-i="1"><img src="img/jones-lane-12.jpg" alt="Built-in shelves with baskets at the top of the stairs" loading="lazy"><figcaption><span>02 / 13</span><span>Detail</span></figcaption></figure>
+        <figure class="set-item" data-i="2"><img src="img/jones-lane-11.jpg" alt="Woven pendant light over abstract art in the stairwell" loading="lazy"><figcaption><span>03 / 13</span><span>Detail</span></figcaption></figure>
+        <figure class="set-item" data-i="3"><img src="img/jones-lane-10.jpg" alt="Writing desk and chair between two tall windows" loading="lazy"><figcaption><span>04 / 13</span><span>Detail</span></figcaption></figure>
+        <figure class="set-item" data-i="4"><img src="img/jones-lane-09.jpg" alt="Bedroom with a white fireplace, writing desk and blue rug" loading="lazy"><figcaption><span>05 / 13</span><span>Bedroom</span></figcaption></figure>
+        <figure class="set-item" data-i="5"><img src="img/jones-lane-08.jpg" alt="Top of the stairs with a woven pendant light, bedroom beyond" loading="lazy"><figcaption><span>06 / 13</span><span>Landing</span></figcaption></figure>
         <figure class="set-item" data-i="6"><img src="img/jones-lane-07.jpg" alt="Stair landing looking down to the living room and across to the bedroom" loading="lazy"><figcaption><span>07 / 13</span><span>Stairs</span></figcaption></figure>
-        <figure class="set-item" data-i="7"><img src="img/jones-lane-08.jpg" alt="Top of the stairs with a woven pendant light, bedroom beyond" loading="lazy"><figcaption><span>08 / 13</span><span>Landing</span></figcaption></figure>
-        <figure class="set-item" data-i="8"><img src="img/jones-lane-09.jpg" alt="Bedroom with a white fireplace, writing desk and blue rug" loading="lazy"><figcaption><span>09 / 13</span><span>Bedroom</span></figcaption></figure>
-        <figure class="set-item" data-i="9"><img src="img/jones-lane-10.jpg" alt="Writing desk and chair between two tall windows" loading="lazy"><figcaption><span>10 / 13</span><span>Detail</span></figcaption></figure>
-        <figure class="set-item" data-i="10"><img src="img/jones-lane-11.jpg" alt="Woven pendant light over abstract art in the stairwell" loading="lazy"><figcaption><span>11 / 13</span><span>Detail</span></figcaption></figure>
-        <figure class="set-item" data-i="11"><img src="img/jones-lane-12.jpg" alt="Built-in shelves with baskets at the top of the stairs" loading="lazy"><figcaption><span>12 / 13</span><span>Detail</span></figcaption></figure>
-        <figure class="set-item" data-i="12"><img src="img/jones-lane-13.jpg" alt="The lane with a live oak overhead" loading="lazy"><figcaption><span>13 / 13</span><span>The lane</span></figcaption></figure>
+        <figure class="set-item" data-i="7"><img src="img/jones-lane-06.jpg" alt="Kitchen with wood cabinets, herringbone tile and steel appliances" loading="lazy"><figcaption><span>08 / 13</span><span>Kitchen</span></figcaption></figure>
+        <figure class="set-item" data-i="8"><img src="img/jones-lane-05.jpg" alt="Kitchen pass-through with two bar stools, living room beyond" loading="lazy"><figcaption><span>09 / 13</span><span>Kitchen</span></figcaption></figure>
+        <figure class="set-item" data-i="9"><img src="img/jones-lane-04.jpg" alt="Old brick fireplace with a wood mantel beside the stairs" loading="lazy"><figcaption><span>10 / 13</span><span>Fireplace</span></figcaption></figure>
+        <figure class="set-item" data-i="10"><img src="img/jones-lane-03.jpg" alt="Living room with a gray sofa, patterned rug and open stairs" loading="lazy"><figcaption><span>11 / 13</span><span>Living room</span></figcaption></figure>
+        <figure class="set-item" data-i="11"><img src="img/jones-lane-02.jpg" alt="Brick carriage houses along a lane, framed by leaves" loading="lazy"><figcaption><span>12 / 13</span><span>The lane</span></figcaption></figure>
+        <figure class="set-item" data-i="12"><img src="img/jones-lane-01.jpg" alt="Black front door under a green awning in an old brick wall" loading="lazy"><figcaption><span>13 / 13</span><span>Front door</span></figcaption></figure>
     </div>
   </div>
 
@@ -1264,7 +1292,7 @@
         <div class="big">FRI/SAT<br>STUDIO</div>
         <div class="r1"><span>PHOTO</span><span>★</span><span>VIDEO</span></div>
       </div>
-      <p>Tell us about your business. Hit send and it goes straight to Nate. We'll text you back with a shoot date and a free sample idea for your first month of posts.</p>
+      <p>Tell us what you’ve got. Hit send and it lands straight in Nate’s pocket. He’ll text you back with a shoot date and a free idea for your first month of posts. No sales call, no weird funnel.</p>
       <p class="tiny caps">Or text directly: <a class="phone-link" href="#" style="border-bottom:2px solid var(--yellow)"></a></p>
     </div>
 
@@ -1291,11 +1319,11 @@
       <div class="field"><label for="who">Your Name</label><input id="who" name="name" required placeholder="Who should Nate ask for?"></div>
       <div class="field"><label for="tel">Phone</label><input id="tel" name="phone" type="tel" required placeholder="So we can text you back"></div>
       <div class="field"><label for="ig">Instagram</label><input id="ig" name="instagram" placeholder="@yourbusiness"></div>
-      <div class="field"><label for="msg">Notes</label><textarea id="msg" name="notes" placeholder="Anything we should know?"></textarea>
+      <div class="field"><label for="msg">Notes</label><textarea id="msg" name="notes" placeholder="Dog on site? Big idea? Tell us everything."></textarea>
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"></div>
       <div class="form-foot">
         <svg class="stamp-mark form-stamp" role="img" aria-label="Inspected by Nate P."><use href="#np-stamp"/></svg>
-        <button type="button" id="sendBtn">Send Request →</button>
+        <button type="button" id="sendBtn">Send it →</button>
       </div>
       <div id="formStatus" class="desk-note" hidden>
         <div class="tiny caps"><b id="fsTitle"></b></div>
@@ -1309,7 +1337,7 @@
 <section class="block" id="about">
   <div class="label-row">
     <h2>About</h2>
-    <span>Sec. 06 — The person behind the camera</span>
+    <span>Sec. 06 — The guy behind the camera</span>
   </div>
   <div class="about">
     <figure class="about-shot rv">
@@ -1317,9 +1345,9 @@
     </figure>
     <div class="rv">
       <h3>Meet Nate.</h3>
-      <p>I'm from Savannah and Effingham, and I've been shooting photos since I was 12.</p>
-      <p>Sunday to Thursday I'm a creative director at Connection Church Rincon. Fridays and Saturdays are my days off, so that's when I shoot. That's the whole reason for the name.</p>
-      <p>I love brands that are designed on purpose, real estate media, and being outdoors.</p>
+      <p>Hey, I’m Nate. I’m from Savannah and Effingham, and I’ve had a camera in my hands since I was 12. Never really put it down.</p>
+      <p>Sunday to Thursday I’m a creative director at Connection Church Rincon. Fridays and Saturdays are my days off, so naturally I spend them working. That’s the whole reason for the name.</p>
+      <p>I love brands that look like somebody cared, real estate media, and being outside. If your place deserves to look good, let’s go make it look good.</p>
       <dl class="proj-spec">
         <div><dt>Does</dt><dd>Photo + Video</dd></div>
         <div><dt>From</dt><dd>Savannah / Effingham</dd></div>
@@ -1352,6 +1380,12 @@
   <div class="giant">FRI<span class="y">/</span>SAT</div>
   <div class="legal"><span>© <span id="yr"></span> Friday Saturday Studio</span><span>Photo · Video · Design</span><span>Shot in Savannah ★</span></div>
 </footer>
+
+<!-- phones only: a book bar that stays within thumb reach -->
+<div class="mbar" id="mbar" hidden>
+  <a class="mbar-book" href="#book">Book a Fri or Sat →</a>
+  <a class="mbar-text" href="#">Text Nate</a>
+</div>
 
 <div class="lb" id="lb" hidden>
   <button class="lb-close" aria-label="Close">✕</button>
@@ -1474,7 +1508,7 @@
   const PACKS = {
     starter: {
       no:'01', name:'Starter',
-      lead:'One visit a month keeps your feed active. We shoot for 1 hour 45 minutes, edit everything, and hand you a month of posts within 5 days. You post them on the days that suit you.',
+      lead:'One visit a month and your feed stops looking abandoned. We shoot for 1 hour 45 minutes, edit everything, and hand you a month of posts within 5 days. You post them whenever you feel like it.',
       spec:[['Shoot','1 hr 45 min'],['Photos','15'],['Reels','2'],['Posts','11'],['Delivered','5 days']],
       pace:'11 posts · about 3 a week',
       calNote:'Month 1 shown. Every month gets a new theme, planned around your business. You write the captions and post.',
@@ -1490,7 +1524,7 @@
     },
     growth: {
       no:'02', name:'Growth',
-      lead:'Our most booked package. A longer shoot, up to 2 hours 30 minutes, gives you more variety: 25 photos and 4 reels, enough for about 5 posts a week. You add the captions and post.',
+      lead:'The crowd favorite. A longer shoot, up to 2 hours 30 minutes, means more variety: 25 photos and 4 reels, enough for about 5 posts a week. You add the captions and hit post.',
       spec:[['Shoot','Up to 2.5 hrs'],['Photos','25'],['Reels','4'],['Posts','20'],['Delivered','5 days']],
       pace:'20 posts · about 5 a week',
       calNote:'Month 1 shown. Every month gets a new theme, planned around your business. You write the captions and post.',
@@ -1501,7 +1535,7 @@
     },
     full: {
       no:'03', name:'Full',
-      lead:'For owners with no time. You get everything in Growth, and we run your feed: every caption written, every post scheduled and published, stories each week, and your specials posted when they come up. A monthly check-in and results report keep it pointed at what you want to sell next.',
+      lead:'For owners who would rather be doing literally anything else. You get everything in Growth, and we run your feed: every caption written, every post scheduled and published, stories each week, and your specials posted when they come up. A monthly check-in and results report keep it pointed at what you want to sell next.',
       spec:[['Shoot','Up to 2.5 hrs'],['Photos','25'],['Reels','4'],['Posts','20 + stories'],['Posting','Done for you']],
       pace:'20 posts · stories every week',
       calNote:'Month 1 shown. Every month gets a new theme, planned around your business. We write, schedule and post all of it.',
@@ -1665,17 +1699,47 @@
       if (!res.ok) throw new Error('status ' + res.status);
       form.querySelectorAll('input:not([name=_gotcha]), textarea').forEach(el => el.value = '');
       form.querySelectorAll('select').forEach(sel => { sel.selectedIndex = 0; sel.dispatchEvent(new Event('change')); });
-      showStatus('Received ★ Batch logged', 'Thanks! Nate will text you back within a day to set up your shoot.');
+      showStatus('Got it ★ Batch logged', 'Nate will text you within a day to lock in your shoot. Go do a little victory dance.');
       btn.textContent = 'Sent ✓';
     } catch(err) {
       // backup: send it the old-fashioned way (opens Formspree's thank-you page)
       try { form.submit(); } catch(_) {}
       showStatus('Didn\'t go through here', 'If nothing opened, please text Nate directly at ' + PHONE_PRETTY + '.');
-      btn.disabled = false; btn.textContent = 'Send Request →';
+      btn.disabled = false; btn.textContent = 'Send it →';
     }
   }
   document.getElementById('sendBtn').addEventListener('click', sendRequest);
   form.addEventListener('submit', e => { e.preventDefault(); sendRequest(); }); // Enter key
+  // ---- phones: packages, real estate tiers and projects swipe sideways; the dots show where you are ----
+  document.querySelectorAll('.packs, .lots, .projects').forEach(row => {
+    const items = [...row.children]; if (items.length < 2) return;
+    const dots = document.createElement('div'); dots.className = 'swipe-dots';
+    const btns = items.map((it, i) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', 'Show ' + (i + 1) + ' of ' + items.length);
+      b.addEventListener('click', () => row.scrollTo({left: it.offsetLeft - row.offsetLeft - 18, behavior: 'smooth'}));
+      dots.appendChild(b); return b;
+    });
+    row.after(dots);
+    const mark = () => {
+      let best = 0, gap = Infinity;
+      items.forEach((it, i) => { const d = Math.abs(it.offsetLeft - row.offsetLeft - 18 - row.scrollLeft); if (d < gap){ gap = d; best = i; } });
+      btns.forEach((b, i) => b.classList.toggle('on', i === best));
+    };
+    row.addEventListener('scroll', mark, {passive:true}); addEventListener('resize', mark); mark();
+  });
+
+  // ---- phones: the book bar shows once you are past the top, and steps aside at the form ----
+  (function(){
+    const bar = document.getElementById('mbar'); if (!bar || !('IntersectionObserver' in window)) return;
+    bar.querySelector('.mbar-text').href = 'sms:' + PHONE;
+    const seen = new Map();
+    const watch = new IntersectionObserver(es => {
+      es.forEach(e => seen.set(e.target.id, e.isIntersecting));
+      bar.hidden = !!(seen.get('top') || seen.get('book'));
+    }, {threshold: .05});
+    ['top', 'book'].forEach(id => watch.observe(document.getElementById(id)));
+  })();
 </script>
 </body>
 </html>
