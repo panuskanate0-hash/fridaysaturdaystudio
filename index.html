@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Friday Saturday Studio — Monthly Content for Local Business</title>
+<meta name="claude:search" content="Friday Saturday Studio's one-page site: monthly photo and video content for local businesses in Savannah, GA, plus per-listing real estate photography. Visitors read the process, compare monthly and real estate packages, open photo sets and a listing film, and send a booking request. Bold poster-style layout on cream paper with yellow and orange accents.">
 <!--
   ============================================================
   EASY EDITS (search for these):
@@ -14,6 +15,8 @@
   - Formspree form ID ........ search for "FORMSPREE_ID" near the bottom
   - Signature name ........... "Nate P."
   - Prices ................... "$450", "$700", "$1,200"
+  - Real estate prices ....... "$350", "$550", "$695" (cards in the REAL ESTATE section + the Package dropdown in the form); à la carte and add-on prices are in the rate sheet under the cards
+  - Real estate photos/film .. files in img/ and media/ (Mount Hope Road)
   - Photos: Recent Frames uses embedded photos (Jacob James Band)
   ============================================================
 -->
@@ -585,6 +588,88 @@
   }
 
 
+  /* ---------- real estate: per-listing work, set apart on ink ---------- */
+  section.estate{background:var(--ink);color:var(--paper);border-bottom:0}
+  .estate .label-row span{color:var(--yellow)}
+  .estate-top{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end;margin-bottom:70px}
+  .estate-lead{font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,4.2vw,64px);line-height:.95}
+  .estate-copy{max-width:470px;font-size:14px;line-height:1.6}
+  .estate-spec{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 34px;margin-top:30px;padding-top:20px;border-top:1px dashed rgba(231,226,210,.45)}
+  .estate-spec dt{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--yellow)}
+  .estate-spec dd{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+  .estate-spec button,.estate-spec button:hover{background:none;color:var(--yellow);padding:0;font-size:13px;letter-spacing:.1em;border-bottom:2px solid var(--yellow)}
+  .estate-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:26px;padding-top:20px;border-top:1px solid var(--paper)}
+  .estate-h.second{margin-top:84px}
+  .estate-h span{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--yellow)}
+  .estate-h h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,52px);line-height:.95}
+  .estate-h em{font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-left:auto;opacity:.75}
+  .land{max-width:860px}
+  .land-row{display:grid;grid-template-columns:1fr 130px 170px;gap:16px;align-items:baseline;padding:14px 0;border-top:1px dashed rgba(231,226,210,.45);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .land-row:last-child{border-bottom:1px dashed rgba(231,226,210,.45)}
+  .land-row b,.land-row.head span+span{text-align:right}
+  .land-row b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:0;color:var(--yellow)}
+  .land-row.head{border-top:0;padding-top:0;font-size:10px;font-weight:400;letter-spacing:.24em;color:var(--yellow)}
+  .land-pick{display:inline-block;margin-top:26px}
+  .film{min-width:0}
+  .film video{display:block;width:100%;aspect-ratio:1600/844;object-fit:cover;background:#000;border:1px solid var(--paper)}
+  .film-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:10px;margin-top:10px;border-top:1px solid currentColor;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  .film-cap button,.film-cap button:hover{background:none;color:var(--yellow);padding:0;font-size:10px;letter-spacing:.2em;border-bottom:2px solid var(--yellow)}
+  .lots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .lot{position:relative;border:1px solid var(--paper);padding:30px 26px 28px;min-height:440px;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,.1,1),box-shadow .4s}
+  .lot:hover{transform:translateY(-8px);box-shadow:10px 10px 0 var(--yellow)}
+  .lot.feat{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+  .lot.feat:hover{box-shadow:10px 10px 0 var(--paper)}
+  .lot .plat{position:absolute;top:28px;right:24px;width:96px;height:63px;overflow:visible}
+  .lot .plat path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .lot.feat .plat path{fill:var(--ink);fill-opacity:.14}
+  .lot .no{font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+  .lot h3{font-family:var(--display);font-weight:400;font-size:44px;line-height:.9;text-transform:uppercase;margin:52px 0 6px}
+  .lot .sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+  .lot ul{list-style:none;margin:28px 0}
+  .lot li{padding:10px 0;border-top:1px dashed currentColor;font-size:13px;letter-spacing:.06em;display:flex;gap:10px}
+  .lot li::before{content:"★";font-size:10px;padding-top:3px}
+  .lot .price{margin-top:auto;display:flex;align-items:baseline;gap:12px}
+  .lot .price b{font-family:var(--display);font-weight:400;font-size:54px;line-height:1}
+  .lot .price span{font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+  .lot-pick{margin-top:18px;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:3px}
+  .lot-pick:focus-visible{outline:3px solid var(--orange);outline-offset:6px}
+  .rates{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 56px;margin-top:64px;padding-top:44px;border-top:1px solid var(--paper)}
+  .rates h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3vw,40px);line-height:.95}
+  .rates .sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);margin:8px 0 22px}
+  .rates ul{list-style:none;margin-bottom:8px}
+  .rates li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px dashed rgba(231,226,210,.45);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .rates li:last-child{border-bottom:1px dashed rgba(231,226,210,.45)}
+  .rates li b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:0;color:var(--yellow)}
+  .rates div:last-child ul{columns:2;column-gap:40px}
+  .rates div:last-child li{break-inside:avoid}
+  .rates .lot-pick{display:inline-block;margin-top:22px}
+  .estate .note{color:rgba(231,226,210,.7)}
+  /* film at the top of a project set */
+  .set-film{max-width:1100px;margin:0;padding:34px 28px 0}
+  .set-film video{display:block;width:100%;aspect-ratio:1600/844;background:#000;border:1px solid var(--ink)}
+  .set-film figcaption{display:flex;justify-content:space-between;padding-top:9px;margin-top:9px;border-top:1px solid var(--ink);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  @media (max-width:860px){
+    .estate-top{grid-template-columns:1fr;gap:36px;margin-bottom:48px}
+    .lots{grid-template-columns:1fr}
+    .rates{grid-template-columns:1fr;margin-top:48px;padding-top:36px}
+    .rates div:last-child ul{columns:1}
+    .lot{min-height:0}
+    .lot .price{margin-top:8px}
+    .set-film{padding:20px 16px 0}
+  }
+  @media (max-width:600px){
+    .estate-spec{grid-template-columns:1fr 1fr;gap:14px 20px}
+    .estate-h em{margin-left:0;width:100%}
+    .estate-h.second{margin-top:60px}
+    .land-row{grid-template-columns:1fr 70px 96px;gap:10px;font-size:12px;letter-spacing:.06em}
+    .land-row b{font-size:18px}
+    .lot{padding:26px 20px 24px}
+    .lot h3{font-size:40px}
+    .lot li{font-size:14px;padding:11px 0}
+    .mnav-links a{padding:14px 0;font-size:clamp(30px,9.4vw,42px)}
+  }
+  @media (hover:none){ .lot:hover{transform:none;box-shadow:none} }
+
 </style>
 </head>
 <body>
@@ -627,6 +712,7 @@
   <div class="links">
     <a href="#route">Process</a>
     <a href="#packs">Packages</a>
+    <a href="#estate">Real Estate</a>
     <a href="#work">Work</a>
     <a href="#book">Book</a>
   </div>
@@ -639,8 +725,9 @@
   <ol class="mnav-links">
     <li><a href="#route"><i>01</i>Process</a></li>
     <li><a href="#packs"><i>02</i>Packages</a></li>
-    <li><a href="#work"><i>03</i>Work</a></li>
-    <li><a href="#book"><i>04</i>Book a shoot</a></li>
+    <li><a href="#estate"><i>03</i>Real Estate</a></li>
+    <li><a href="#work"><i>04</i>Work</a></li>
+    <li><a href="#book"><i>05</i>Book a shoot</a></li>
   </ol>
   <div class="mnav-foot">
     <div><span class="dot"></span><span class="m-status">Status: —</span></div>
@@ -698,8 +785,8 @@
 <!-- ================= TICKER ================= -->
 <div class="ticker" aria-hidden="true">
   <div class="track">
-    <span>Restaurants</span><span class="y">★</span><span>Barbershops</span><span class="y">★</span><span>Gyms</span><span class="y">★</span><span>Cafés</span><span class="y">★</span><span>Salons</span><span class="y">★</span><span>Food Trucks</span><span class="y">★</span>
-    <span>Restaurants</span><span class="y">★</span><span>Barbershops</span><span class="y">★</span><span>Gyms</span><span class="y">★</span><span>Cafés</span><span class="y">★</span><span>Salons</span><span class="y">★</span><span>Food Trucks</span><span class="y">★</span>
+    <span>Restaurants</span><span class="y">★</span><span>Barbershops</span><span class="y">★</span><span>Gyms</span><span class="y">★</span><span>Cafés</span><span class="y">★</span><span>Salons</span><span class="y">★</span><span>Food Trucks</span><span class="y">★</span><span>Real Estate</span><span class="y">★</span>
+    <span>Restaurants</span><span class="y">★</span><span>Barbershops</span><span class="y">★</span><span>Gyms</span><span class="y">★</span><span>Cafés</span><span class="y">★</span><span>Salons</span><span class="y">★</span><span>Food Trucks</span><span class="y">★</span><span>Real Estate</span><span class="y">★</span>
   </div>
 </div>
 
@@ -819,11 +906,119 @@
   </div>
 </section>
 
+<!-- ================= REAL ESTATE =================
+     Its own service, priced per listing (not monthly).
+     To change a price: edit the <b> in the card AND the matching option in the form's Package dropdown. -->
+<section class="block estate" id="estate">
+  <div class="label-row">
+    <h2>Real Estate</h2>
+    <span>Sec. 03 — Per listing</span>
+  </div>
+
+  <div class="estate-top">
+    <p class="estate-lead rv">Listings, land and lots. Shot from the air and from the ground.</p>
+    <div class="rv">
+      <p class="estate-copy">Not an in-and-out shoot. We take our time, sweat the details and work with you personally, so the listing looks the way it should.</p>
+      <dl class="estate-spec">
+        <div><dt>Latest shoot</dt><dd>Mount Hope Road</dd></div>
+        <div><dt>For</dt><dd>Eden Browne</dd></div>
+        <div><dt>See it</dt><dd><button type="button" data-open="set-mhr">Photos + film →</button></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="estate-h"><span>01</span><h3>Listings</h3><em>Every package comes with a floor plan</em></div>
+  <div class="lots">
+    <article class="lot rv">
+      <svg class="plat" viewBox="-2 -2 104 68" aria-hidden="true"><path d="M0,1 L44,1 L45,3.4 L95.4,0 L100,21.8 L5,64 Z"/></svg>
+      <div class="no">Lot 01 · Per listing</div>
+      <h3>Base</h3>
+      <div class="sub">Photos, drone and a floor plan</div>
+      <ul>
+        <li>35–40 photos</li>
+        <li>Floor plan</li>
+        <li>10+ drone photos</li>
+      </ul>
+      <div class="price"><b>$350</b><span>Per listing</span></div>
+      <a class="lot-pick" href="#book" data-pick="Real Estate: Base — $350">Book Base →</a>
+    </article>
+
+    <article class="lot feat rv">
+      <svg class="plat" viewBox="-2 -2 104 68" aria-hidden="true"><path d="M0,1 L44,1 L45,3.4 L95.4,0 L100,21.8 L5,64 Z"/></svg>
+      <div class="no">Lot 02 · Most booked</div>
+      <h3>Pro</h3>
+      <div class="sub">Adds a video</div>
+      <ul>
+        <li>35–40 photos</li>
+        <li>Floor plan</li>
+        <li>10+ drone photos</li>
+        <li>One 60-second video</li>
+      </ul>
+      <div class="price"><b>$550</b><span>Per listing</span></div>
+      <a class="lot-pick" href="#book" data-pick="Real Estate: Pro — $550">Book Pro →</a>
+    </article>
+
+    <article class="lot rv">
+      <svg class="plat" viewBox="-2 -2 104 68" aria-hidden="true"><path d="M0,1 L44,1 L45,3.4 L95.4,0 L100,21.8 L5,64 Z"/></svg>
+      <div class="no">Lot 03 · Per listing</div>
+      <h3>Plus</h3>
+      <div class="sub">Adds horizontal and vertical video</div>
+      <ul>
+        <li>35–40 photos</li>
+        <li>Floor plan</li>
+        <li>10+ drone photos</li>
+        <li>Horizontal video</li>
+        <li>Vertical video</li>
+      </ul>
+      <div class="price"><b>$695</b><span>Per listing</span></div>
+      <a class="lot-pick" href="#book" data-pick="Real Estate: Plus — $695">Book Plus →</a>
+    </article>
+  </div>
+
+  <!-- rate sheet: single services, and extras for any shoot. -->
+  <div class="rates rv">
+    <div>
+      <h3>À la carte</h3>
+      <p class="sub">One service on its own</p>
+      <ul>
+        <li><span>Interior + exterior</span><b>$250</b></li>
+        <li><span>Interior only</span><b>$200</b></li>
+        <li><span>Exterior only</span><b>$150</b></li>
+        <li><span>Drone only · 10+ photos</span><b>$175</b></li>
+      </ul>
+      <a class="lot-pick" href="#book" data-pick="Real Estate: À la carte">Book à la carte →</a>
+    </div>
+    <div>
+      <h3>Add-ons</h3>
+      <p class="sub">Add to any shoot</p>
+      <ul>
+        <li><span>10+ drone photos</span><b>$150</b></li>
+        <li><span>Vertical video</span><b>$200</b></li>
+        <li><span>60-second video</span><b>$325</b></li>
+        <li><span>Virtual twilight</span><b>$95</b></li>
+        <li><span>Real twilight</span><b>$225</b></li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">★ Priced per listing, for homes up to 2,500 sq ft. Add $15 for every 200 sq ft over that.</p>
+
+  <!-- land + lots: priced by acreage -->
+  <div class="estate-h second"><span>02</span><h3>Land + lots</h3><em>10+ drone photos and ground photos on every shoot</em></div>
+  <div class="land rv">
+    <div class="land-row head"><span>Acreage</span><span>Photos</span><span>Photos + film</span></div>
+    <div class="land-row"><span>Up to 10 acres</span><b>$225</b><b>$425</b></div>
+    <div class="land-row"><span>11–25 acres</span><b>$300</b><b>$525</b></div>
+    <div class="land-row"><span>26–50 acres</span><b>$400</b><b>$675</b></div>
+    <div class="land-row"><span>Over 50 acres</span><b>Quote</b><b>Quote</b></div>
+  </div>
+  <a class="lot-pick land-pick" href="#book" data-pick="Real Estate: Land / lots">Book land or a lot →</a>
+</section>
+
 <!-- ================= WORK ================= -->
 <section class="block" id="work">
   <div class="label-row">
     <h2>Recent Frames</h2>
-    <span>Sec. 03 — Work</span>
+    <span>Sec. 04 — Work</span>
   </div>
 
   <!-- =====================================================================
@@ -833,6 +1028,16 @@
        (same id, with that shoot's photos). The cover is the set's first photo.
        ===================================================================== -->
   <div class="projects">
+
+    <button class="proj-card rv" data-open="set-mhr">
+      <div class="pc-shot"><img data-from="set-mhr" data-i="0" alt="Mount Hope Road cover photo" style="object-position:48% 50%"><span class="pc-tag">View set →</span></div>
+      <div class="pc-meta">
+        <span class="pc-no">03</span>
+        <span class="pc-name">Mount Hope Road</span>
+        <span class="pc-count">07 Frames + Film</span>
+      </div>
+      <div class="pc-sub"><span>Real Estate Photography</span><span>For Eden Browne</span></div>
+    </button>
 
     <button class="proj-card rv" data-open="set-bradleys">
       <div class="pc-shot"><img data-from="set-bradleys" data-i="0" alt="Bradley's Lock &amp; Keys cover photo" style="object-position:40% 50%"><span class="pc-tag">View set →</span></div>
@@ -860,6 +1065,38 @@
       <div><span class="tiny caps">Next project — Open</span><b>Your business here.</b><span class="go caps">Book a shoot →</span></div>
     </a>
 
+  </div>
+
+  <!-- ===== Set viewer: Mount Hope Road (photos are files in img/, film in media/) ===== -->
+  <div class="set" id="set-mhr" role="dialog" aria-modal="true" aria-label="Mount Hope Road photo and film set" hidden>
+    <div class="set-bar">
+      <span><b>Project 03</b> — Mount Hope Road</span>
+      <span class="mute">07 Frames · 1 Film</span>
+      <button class="set-close" aria-label="Close">Close ✕</button>
+    </div>
+    <div class="set-intro">
+      <div class="proj-no">Project 03 · Real Estate Photography</div>
+      <h3>Mount Hope Road</h3>
+      <dl class="proj-spec">
+        <div><dt>Client</dt><dd>Eden Browne</dd></div>
+        <div><dt>Shoot</dt><dd>Real Estate Photography</dd></div>
+        <div><dt>Frames</dt><dd>07 + Film</dd></div>
+        <div><dt>Look</dt><dd>Golden Hour Aerial</dd></div>
+      </dl>
+    </div>
+    <figure class="set-film">
+      <video controls playsinline preload="none" poster="img/mount-hope-film.jpg" src="media/eden-mount-hope.mp4" aria-label="Listing film for Mount Hope Road, 27 seconds"></video>
+      <figcaption><span>Film · 0:27</span><span>Listing film</span></figcaption>
+    </figure>
+    <div class="set-grid">
+        <figure class="set-item" data-i="0"><img src="img/mount-hope-01.jpg" alt="Overhead view of the wooded lot with its property lines drawn in white" loading="lazy"><figcaption><span>01 / 07</span><span>Overhead</span></figcaption></figure>
+        <figure class="set-item" data-i="1"><img src="img/mount-hope-04.jpg" alt="Aerial view of the lot beside the road, with cleared land behind" loading="lazy"><figcaption><span>02 / 07</span><span>Aerial</span></figcaption></figure>
+        <figure class="set-item" data-i="2"><img src="img/mount-hope-02.jpg" alt="Low aerial view across the lot toward cleared land and the horizon" loading="lazy"><figcaption><span>03 / 07</span><span>Aerial</span></figcaption></figure>
+        <figure class="set-item" data-i="3"><img src="img/mount-hope-03.jpg" alt="Wide aerial view of the lot in pine forest at golden hour" loading="lazy"><figcaption><span>04 / 07</span><span>Aerial</span></figcaption></figure>
+        <figure class="set-item" data-i="4"><img src="img/mount-hope-05.jpg" alt="High aerial view of the lot with forest to the horizon" loading="lazy"><figcaption><span>05 / 07</span><span>Aerial</span></figcaption></figure>
+        <figure class="set-item" data-i="5"><img src="img/mount-hope-06.jpg" alt="Ground view inside the lot, sun low through the pines" loading="lazy"><figcaption><span>06 / 07</span><span>On the ground</span></figcaption></figure>
+        <figure class="set-item" data-i="6"><img src="img/mount-hope-07.jpg" alt="Ground view of a clearing in the lot, ringed by pines" loading="lazy"><figcaption><span>07 / 07</span><span>On the ground</span></figcaption></figure>
+    </div>
   </div>
 
   <!-- ===== Set viewer: Bradley's Lock & Keys ===== -->
@@ -919,7 +1156,7 @@
 <section class="block" id="book">
   <div class="label-row">
     <h2>Book a Shoot</h2>
-    <span>Sec. 04 — Contact</span>
+    <span>Sec. 05 — Contact</span>
   </div>
 
   <div class="book">
@@ -939,7 +1176,7 @@
         <div class="pick">
           <select id="type" name="type" required>
             <option value="" disabled selected>Pick one</option>
-            <option>Restaurant</option><option>Barbershop / Salon</option><option>Gym</option><option>Café</option><option>Bar</option><option>Boutique</option><option value="Other">Other</option>
+            <option>Restaurant</option><option>Barbershop / Salon</option><option>Gym</option><option>Café</option><option>Bar</option><option>Boutique</option><option>Real Estate / Land</option><option value="Other">Other</option>
           </select>
           <input class="other" id="typeOther" data-for="type" placeholder="Type your business type" hidden>
         </div>
@@ -948,7 +1185,7 @@
         <div class="pick">
           <select id="pkg" name="package" required>
             <option value="" disabled selected>Pick one</option>
-            <option>Starter — $450/mo</option><option>Growth — $700/mo</option><option>Full — $1,200/mo</option><option>Not sure yet</option><option value="Other">Other</option>
+            <option>Starter — $450/mo</option><option>Growth — $700/mo</option><option>Full — $1,200/mo</option><option>Real Estate: Base — $350</option><option>Real Estate: Pro — $550</option><option>Real Estate: Plus — $695</option><option>Real Estate: À la carte</option><option>Real Estate: Land / lots</option><option>Not sure yet</option><option value="Other">Other</option>
           </select>
           <input class="other" id="pkgOther" data-for="pkg" placeholder="Tell us what you're looking for" hidden>
         </div>
@@ -1035,8 +1272,9 @@
     openSet.hidden = false; openSet.scrollTop = 0;
     document.body.classList.add('locked');
     openSet.querySelectorAll('img').forEach(i => i.loading = 'eager');
+    document.querySelectorAll('.film video').forEach(v => v.pause());
   }
-  function hideSet(){ if (!openSet) return; openSet.hidden = true; openSet = null; document.body.classList.remove('locked'); }
+  function hideSet(){ if (!openSet) return; openSet.querySelectorAll('video').forEach(v => v.pause()); openSet.hidden = true; openSet = null; document.body.classList.remove('locked'); }
   function showLb(i){
     lbIdx = (i + lbList.length) % lbList.length;
     const fig = lbList[lbIdx];
@@ -1200,6 +1438,16 @@
     document.getElementById('book').scrollIntoView();
   });
   document.querySelector('#packSheet .set-close').addEventListener('click', () => { if (packOpener) packOpener.querySelector('.more').focus({preventScroll:true}); });
+
+  // ---- real estate cards: "Book" picks that package (and the business type) in the form ----
+  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+    const set = (id, text) => {
+      const sel = document.getElementById(id), opt = [...sel.options].find(o => o.textContent.trim() === text);
+      if (opt){ sel.value = opt.value; sel.dispatchEvent(new Event('change')); }
+    };
+    set('pkg', a.dataset.pick);
+    if (!document.getElementById('type').value) set('type', 'Real Estate / Land');
+  }));
 
   // ---- live clock + open status ----
   const clock = document.getElementById('clock');
