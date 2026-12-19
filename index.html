@@ -706,7 +706,22 @@
     .mbar a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 20px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
     .mbar-book{background:var(--yellow);color:var(--ink);justify-content:flex-start}
     .mbar-text{background:var(--ink);color:var(--paper)}
-    footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+
+    /* top bar: slim, and the menu button sits on the yellow stripe like its cap */
+    nav{padding:8px 22px 8px 18px;padding-top:max(8px, env(safe-area-inset-top))}
+    nav.scrolled{background:rgba(231,226,210,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    #menuBtn{width:56px;min-height:44px;padding:0;display:grid;place-items:center;font-size:0;letter-spacing:0}
+    #menuBtn::before{content:"";width:22px;height:9px;border-top:2px solid var(--paper);border-bottom:2px solid var(--paper)}
+    .mnav{padding-right:22px}
+    #menuClose{min-height:44px;padding:0 14px}
+
+    /* book bar: a floating tag, inset from the edges, instead of a full-width slab */
+    .mbar{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));padding-bottom:0;border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--yellow)}
+    .mbar[hidden]{transform:translateY(180%)}
+    .mbar a{min-height:48px;padding:0 16px;font-size:11px}
+    .mbar-book::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-right:10px;animation:blink 1.4s infinite}
+    .mbar-text{background:var(--paper);color:var(--ink);border-left:1px solid var(--ink)}
   }
 
 </style>
